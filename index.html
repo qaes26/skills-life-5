@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهارة اتخاذ القرار - الفصل الخامس | إعداد قيس جازي</title>
+    
+    <!-- Google Fonts: Tajawal for headings, Amiri for book text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f8f5f0', /* Paper light */
+                            100: '#efe8dd',
+                            500: '#8b5a2b', /* Classic ink/leather brown */
+                            600: '#704214',
+                            700: '#5c3317',
+                            900: '#3e2723',
+                        },
+                        dark: {
+                            bg: '#121212',
+                            paper: '#1e1e1e',
+                            border: '#333333'
+                        }
+                    },
+                    backgroundImage: {
+                        'paper-pattern': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                        'leather-pattern': "url('https://www.transparenttextures.com/patterns/dark-leather.png')"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Book Theme and Animations -->
+    <style>
+        body {
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Paper Backgrounds */
+        .bg-paper {
+            background-color: #fcf9f2;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+        .dark .bg-paper {
+            background-color: #1a1a1a;
+            background-image: url('https://www.transparenttextures.com/patterns/noisy.png');
+        }
+
+        /* Book Page Styling */
+        .book-page {
+            box-shadow: -10px 0 20px rgba(0,0,0,0.05), 10px 0 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        /* Book Binding / Spine Effect (Right side for RTL) */
+        .book-spine {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(to left, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.02) 10%, rgba(0,0,0,0) 100%);
+            border-right: 2px solid rgba(0,0,0,0.1);
+            z-index: 10;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+        .dark .book-spine {
+            background: linear-gradient(to left, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 15%, rgba(0,0,0,0) 100%);
+            border-right-color: #000;
+        }
+
+        /* Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 4px;
+            background: #8b5a2b;
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Classic Timeline */
+        .timeline {
+            position: relative;
+            padding-right: 2.5rem;
+            margin-right: 1rem;
+            border-right: 3px double #8b5a2b;
+        }
+        .dark .timeline { border-right-color: #704214; }
+        .timeline-item { position: relative; margin-bottom: 3rem; }
+        .timeline-dot {
+            position: absolute;
+            right: -3.3rem;
+            top: 0.2rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: #fcf9f2;
+            border: 3px solid #8b5a2b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .dark .timeline-dot { background-color: #1e1e1e; border-color: #8b5a2b; }
+        
+        .timeline-dot::after {
+            content: '';
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: #8b5a2b;
+            border-radius: 50%;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Index Leaders */
+        .leader-dots {
+            flex-grow: 1;
+            border-bottom: 2px dotted #a39581;
+            margin: 0 10px;
+            position: relative;
+            top: -6px;
+        }
+        .dark .leader-dots { border-bottom-color: #555; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #efe8dd; }
+        .dark ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #8b5a2b; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #5c3317; }
+    </style>
+</head>
+<body class="bg-[#e4dbca] dark:bg-dark-bg text-slate-800 dark:text-slate-200 transition-colors duration-300 antialiased bg-paper bg-repeat">
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Floating Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 left-8 bg-primary-600 text-white p-4 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-primary-700 hover:scale-110 z-50">
+        <i class="fas fa-chevron-up text-xl"></i>
+    </button>
+
+    <!-- Navigation / Book Bookmark Style -->
+    <nav class="fixed w-full z-40 bg-[#f8f5f0]/95 dark:bg-[#1a1a1a]/95 backdrop-blur shadow-md border-b-2 border-primary-500/30 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="text-primary-600 dark:text-primary-500">
+                        <i class="fas fa-book-open text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg font-sans text-primary-900 dark:text-primary-100">الفصل الخامس: اتخاذ القرار</h1>
+                        <p class="text-[10px] text-primary-600 dark:text-primary-400 font-medium">إعداد: قيس جازي</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="themeToggle" class="p-2 rounded-full border border-primary-300 dark:border-slate-600 text-primary-700 dark:text-slate-300 hover:bg-primary-100 dark:hover:bg-slate-800 transition">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Book Container -->
+    <div class="pt-24 pb-12 px-4 sm:px-6">
+        <main class="max-w-4xl mx-auto bg-white dark:bg-dark-paper book-page rounded-lg min-h-screen relative font-serif text-lg leading-relaxed text-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+            
+            <!-- Book Spine Visual -->
+            <div class="book-spine"></div>
+
+            <div class="p-8 md:p-16 lg:px-20 z-20 relative">
+                
+                <!-- Book Title / Hero -->
+                <header class="text-center mb-16 fade-in-up border-b-4 border-double border-primary-700 dark:border-primary-500 pb-10">
+                    <p class="text-sm font-sans font-bold text-primary-600 dark:text-primary-400 mb-4 tracking-widest">المقرر الأكاديمي: مهارات حياتية</p>
+                    <h1 class="text-5xl md:text-6xl font-sans font-black mb-6 text-primary-900 dark:text-white leading-tight">
+                        مهارة اتخاذ القرار
+                    </h1>
+                    <div class="flex items-center justify-center gap-4 text-slate-500 dark:text-slate-400">
+                        <hr class="w-16 border-primary-500">
+                        <i class="fas fa-feather-alt text-primary-500 text-xl"></i>
+                        <hr class="w-16 border-primary-500">
+                    </div>
+                    <p class="mt-8 text-xl max-w-2xl mx-auto">
+                        مرحباً بك في هذه المحاضرة الشاملة. سنتعمق اليوم في دراسة واحدة من أهم المهارات الأكاديمية والحياتية. اقرأ بتمعن لفهم التفاصيل وليس للحفظ فقط.
+                    </p>
+                </header>
+
+                <!-- ==========================================
+                     TABLE OF CONTENTS (INDEX BOX)
+                     ========================================== -->
+                <div class="fade-in-up mb-16 bg-[#fdfaf1] dark:bg-slate-800/50 p-8 rounded-sm border border-slate-300 dark:border-slate-700 shadow-inner relative">
+                    <!-- Decorative pins -->
+                    <div class="absolute top-3 right-3 w-2 h-2 rounded-full bg-slate-400"></div>
+                    <div class="absolute top-3 left-3 w-2 h-2 rounded-full bg-slate-400"></div>
+                    <div class="absolute bottom-3 right-3 w-2 h-2 rounded-full bg-slate-400"></div>
+                    <div class="absolute bottom-3 left-3 w-2 h-2 rounded-full bg-slate-400"></div>
+
+                    <h2 class="text-3xl font-sans font-bold mb-6 text-center text-primary-900 dark:text-white">
+                        <i class="fas fa-list-ul mr-2 text-primary-600"></i> فهرس المحتويات
+                    </h2>
+                    
+                    <ul class="space-y-4 font-sans font-medium text-slate-700 dark:text-slate-300 text-lg px-2 md:px-8">
+                        <li class="flex items-end">
+                            <a href="#definition" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>مفهوم اتخاذ القرار</a>
+                            <div class="leader-dots"></div>
+                            <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 145</span>
+                        </li>
+                        <li class="flex items-end">
+                            <a href="#importance" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>أهمية مهارة اتخاذ القرار</a>
+                            <div class="leader-dots"></div>
+                            <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 146</span>
+                        </li>
+                        <li class="flex items-end">
+                            <a href="#behavior" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>السلوك الفردي أمام الموقف المعقد</a>
+                            <div class="leader-dots"></div>
+                            <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 147</span>
+                        </li>
+                        <li class="flex items-end">
+                            <a href="#steps" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>الخطوات الشاملة لعملية اتخاذ القرار</a>
+                            <div class="leader-dots"></div>
+                            <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 148 - 152</span>
+                        </li>
+                        <li class="flex items-end mt-6 pt-4 border-t border-slate-200 dark:border-slate-700">
+                            <a href="#review" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-brain text-primary-500 ml-2 text-sm"></i>اختبر فهمك (25 سؤالاً تفاعلياً)</a>
+                            <div class="leader-dots border-b-0"></div>
+                            <span class="whitespace-nowrap text-sm text-slate-500">مرفق</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ==========================================
+                     SECTION 1: Definition (Page 145)
+                     ========================================== -->
+                <section id="definition" class="fade-in-up scroll-mt-24 mb-16">
+                    <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">١</span>
+                        مفهوم اتخاذ القرار (ص 145)
+                    </h2>
+                    
+                    <div class="pl-4 border-r-4 border-primary-500 dark:border-primary-400 mb-8 py-2">
+                        <p class="text-xl font-bold mb-2">التعريف المبسط:</p>
+                        <p class="italic text-slate-700 dark:text-slate-300">"عملية الاختيار الواعي لأفضل بديل من بين مجموعة من البدائل المتاحة للوصول إلى هدف معين أو حل مشكلة ما".</p>
+                    </div>
+
+                    <div class="space-y-4 mb-8 text-justify">
+                        <p><strong>الشرح الأكاديمي:</strong> من الناحية الأكاديمية، اتخاذ القرار ليس مجرد "لحظة" نختار فيها، بل هو <strong>عملية ديناميكية ومستمرة</strong>. لماذا نطلق عليها "عملية" (Process) وليس "حدثاً" (Event)؟ لأنها تتطلب سلسلة مترابطة من التفكير، التحليل، المقارنة، ثم الاختيار، ولا تنتهي عند الاختيار، بل تمتد إلى التنفيذ وتحمل المسؤولية.</p>
+                        <p>في علم الإدارة وعلم النفس، يُنظر إلى اتخاذ القرار على أنه <strong>"جوهر العملية الإدارية والسلوكية"</strong>. فالإنسان يواجه مفترقات طرق مستمرة، والقدرة على فرز المعطيات واستخدام التفكير النقدي هي ما يحدد جودة القرار.</p>
+                        <p class="text-primary-700 dark:text-primary-400 font-bold">عنصر أساسي: لا يوجد قرار بدون "بدائل". إذا كان لديك خيار واحد فقط، فأنت في حالة إجبار ولست متخذاً لقرار.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
+                        <div class="bg-[#f0f9f0] dark:bg-green-900/10 p-5 border border-green-200 dark:border-green-800 rounded">
+                            <h4 class="font-bold text-green-800 dark:text-green-400 mb-2"><i class="fas fa-university ml-2"></i>مثال جامعي:</h4>
+                            <p class="text-sm">أنت تختار مادة اختيارية: (أ) سهلة ومملة، (ب) صعبة ومفيدة، (ج) تتعارض مع عملك. دراسة الإيجابيات والسلبيات واختيار (ب) لرفع كفاءتك، هو التطبيق الحرفي للقرار.</p>
+                        </div>
+                        <div class="bg-[#fff9f0] dark:bg-amber-900/10 p-5 border border-amber-200 dark:border-amber-800 rounded">
+                            <h4 class="font-bold text-amber-800 dark:text-amber-400 mb-2"><i class="fas fa-exclamation-triangle ml-2"></i>تنبيه للامتحان:</h4>
+                            <p class="text-sm">قد يأتيك سؤال: "اتخاذ القرار هو حدث لحظي ينتهي بالاختيار". <strong>خطأ</strong>. هو عملية مستمرة تبدأ بالتفكير وتستمر بالمتابعة.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-slate-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==========================================
+                     SECTION 2: Importance (Page 146)
+                     ========================================== -->
+                <section id="importance" class="fade-in-up scroll-mt-24 mb-16">
+                    <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">٢</span>
+                        أهمية مهارة اتخاذ القرار (ص 146)
+                    </h2>
+
+                    <p class="mb-6 text-justify">
+                        القرارات هي التي ترسم شكل حياتنا. غياب هذه المهارة يعني التخبط، ضياع الفرص، والاعتماد على الآخرين. علمياً، تتلخص أهميتها في النقاط التالية:
+                    </p>
+
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <i class="fas fa-bullseye text-primary-600 mt-1"></i>
+                            <div>
+                                <h3 class="font-sans font-bold text-xl mb-1 text-slate-900 dark:text-white">تحقيق الأهداف بفاعلية</h3>
+                                <p class="text-slate-700 dark:text-slate-400">بدون حسم، الأهداف مجرد أمنيات. اتخاذ القرار هو الجسر للعبور من التمني إلى التنفيذ الفعلي.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fas fa-hourglass-half text-primary-600 mt-1"></i>
+                            <div>
+                                <h3 class="font-sans font-bold text-xl mb-1 text-slate-900 dark:text-white">توفير الوقت والجهد</h3>
+                                <p class="text-slate-700 dark:text-slate-400">التردد آفة الإنجاز. القرار السريع والمدروس يمنع هدر الوقت في دوامة التفكير المفرط.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fas fa-shield-alt text-primary-600 mt-1"></i>
+                            <div>
+                                <h3 class="font-sans font-bold text-xl mb-1 text-slate-900 dark:text-white">التعامل مع الأزمات</h3>
+                                <p class="text-slate-700 dark:text-slate-400">القدرة السريعة على تحليل الموقف وقت الأزمة تقلل الخسائر وتمنحك مرونة عالية.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="mt-8 bg-slate-100 dark:bg-slate-800 p-6 rounded border-l-4 border-slate-400 italic">
+                        <strong>حقيقة أكاديمية هامة:</strong> يعتقد البعض أن "عدم اتخاذ قرار" يبقيهم في أمان، لكن علمياً، عدم اتخاذ القرار هو بحد ذاته "قرار" بالبقاء في الوضع الراهن، وهو يفقدك السيطرة على حياتك.
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-slate-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==========================================
+                     SECTION 3: Behavior Process (Page 147)
+                     ========================================== -->
+                <section id="behavior" class="fade-in-up scroll-mt-24 mb-16">
+                    <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">٣</span>
+                        السلوك الفردي أمام الموقف المعقد (ص 147)
+                    </h2>
+                    
+                    <p class="mb-8">يمر العقل البشري أمام أي موقف معقد بثلاث ركائز سلوكية متسلسلة:</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 font-sans text-center">
+                        <div class="border border-primary-300 dark:border-slate-600 p-4 rounded bg-[#fdfaf1] dark:bg-slate-800">
+                            <div class="w-10 h-10 mx-auto bg-primary-200 text-primary-800 rounded-full flex items-center justify-center font-bold mb-3">١</div>
+                            <h3 class="font-bold">إدراك الموقف</h3>
+                            <p class="text-xs text-slate-500 mt-1">الاستشعار بوجود خلل</p>
+                        </div>
+                        <div class="border border-primary-300 dark:border-slate-600 p-4 rounded bg-[#fdfaf1] dark:bg-slate-800">
+                            <div class="w-10 h-10 mx-auto bg-primary-200 text-primary-800 rounded-full flex items-center justify-center font-bold mb-3">٢</div>
+                            <h3 class="font-bold">تحديد المشكلة</h3>
+                            <p class="text-xs text-slate-500 mt-1">التشخيص الدقيق للسبب</p>
+                        </div>
+                        <div class="border border-primary-300 dark:border-slate-600 p-4 rounded bg-[#fdfaf1] dark:bg-slate-800">
+                            <div class="w-10 h-10 mx-auto bg-primary-200 text-primary-800 rounded-full flex items-center justify-center font-bold mb-3">٣</div>
+                            <h3 class="font-bold">تقييم البدائل</h3>
+                            <p class="text-xs text-slate-500 mt-1">وزن الخيارات المتاحة</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-justify">
+                        <p><strong>أولاً: إدراك الموقف:</strong> لا يمكن اتخاذ قرار دون استشعار المشكلة. طالب يرى علامة (C) أمراً طبيعياً (إدراك منخفض)، وآخر يراها أزمة تتطلب حلاً (إدراك عالي).</p>
+                        <p><strong>ثانياً: تحديد المشكلة:</strong> وضع التشخيص. يجب التفريق بين العَرَض والسبب الجذري. رسوبك في الرياضيات هو (عَرَض)، أما المشكلة الأساسية قد تكون (ضعف التأسيس أو إهمال الواجبات).</p>
+                        <p><strong>ثالثاً: تقييم البدائل:</strong> استدعاء الحلول الممكنة ومحاكمتها عقلياً. أي بديل سيحقق أعلى منفعة بأقل تكلفة؟</p>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-dashed border-slate-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
+
+                <!-- ==========================================
+                     SECTION 4: Steps of Decision Making (Pages 148-152)
+                     ========================================== -->
+                <section id="steps" class="fade-in-up scroll-mt-24 mb-16">
+                    <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-8 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">٤</span>
+                        خطوات عملية اتخاذ القرار (ص 148 - 152)
+                    </h2>
+
+                    <div class="timeline mt-8">
+                        
+                        <!-- Step 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">1. الشعور بالمشكلة وتحديدها</h3>
+                            <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
+                                <p><strong>الأهمية:</strong> "التحديد الدقيق للمشكلة يعني الوصول إلى نصف الحل". المشكلة هي فجوة بين "ما هو كائن" و "ما يجب أن يكون". يجب صياغتها بوضوح وموضوعية وتجنب الخلط بين الظواهر والأسباب.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">2. جمع المعلومات والبيانات</h3>
+                            <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
+                                <p><strong>الأهمية:</strong> القرار الخاطئ يُبنى على معلومات ناقصة. ابحث عن البيانات الكمية والنوعية (من أطراف المشكلة، متى بدأت، الموارد المتاحة). <em>مثال:</em> قبل تحويل التخصص، اجمع معلومات عن شروط التحويل وسوق العمل، ولا تعتمد فقط على شعورك بالملل.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">3. طرح البدائل (توليد الحلول)</h3>
+                            <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
+                                <p><strong>العصف الذهني:</strong> وضع أكبر عدد ممكن من الحلول <em>بدون نقد مبدئي</em>. <strong>خطأ شائع:</strong> الاكتفاء ببديلين (إما الامتياز أو الانسحاب من الجامعة)، متجاهلاً الحلول الوسطى كتخفيف العبء الدراسي.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">4. تقييم البدائل</h3>
+                            <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
+                                <p><strong>محكمة العقل:</strong> وزن الإيجابيات (المنافع) والسلبيات (التكاليف والمخاطر) لكل بديل تم طرحه. هل البديل قابل للتنفيذ؟ وهل يحل المشكلة جذرياً؟</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">5. اختيار أفضل بديل</h3>
+                            <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
+                                <p><strong>لحظة الحسم:</strong> اختيار البديل ذي أعلى مكاسب وأقل مخاطر. <em>ملاحظة دقيقة:</em> لا يوجد قرار مثالي 100%. القرار الناجح هو "القرار المُرضي والأنسب" للظروف الحالية، والذي يقضي على التردد.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="timeline-item mb-0">
+                            <div class="timeline-dot" style="border-color: #2e8b57;"></div>
+                            <h3 class="font-sans text-2xl font-bold text-[#2e8b57] dark:text-green-400 mb-3">6. التنفيذ والمتابعة والتقييم</h3>
+                            <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
+                                <p>القرار على الورق مجرد أمنية. يتطلب خطة عمل. ولأن البيئة تتغير، فالمتابعة المستمرة تتيح تصحيح المسار والتعلم للمستقبل.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     INTERACTIVE REVIEW SECTION (QUIZ)
+                     ========================================== -->
+                <section id="review" class="fade-in-up scroll-mt-24 pt-10 border-t-4 border-double border-primary-700 dark:border-slate-700 mt-16">
+                    <h2 class="text-3xl font-sans font-bold mb-8 text-center dark:text-white text-primary-900">
+                        <i class="fas fa-tasks text-primary-600 mr-2"></i> اختبر فهمك (25 سؤالاً شاملاً)
+                    </h2>
+                    
+                    <div id="quiz-container" class="bg-[#fdfbf7] dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-6 md:p-10 shadow-inner font-sans relative">
+                        <!-- Progress -->
+                        <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 pb-4">
+                            <span id="quiz-progress">السؤال 1 من 25</span>
+                            <span id="quiz-score" class="text-primary-700 dark:text-primary-400">النتيجة: 0</span>
+                        </div>
+
+                        <!-- Question -->
+                        <h3 id="quiz-question" class="text-xl font-bold text-slate-800 dark:text-white mb-6 leading-relaxed">
+                            جاري تحميل السؤال...
+                        </h3>
+
+                        <!-- Options -->
+                        <div id="quiz-options" class="space-y-3 mb-8">
+                            <!-- Options will be generated here by JS -->
+                        </div>
+
+                        <!-- Feedback Area -->
+                        <div id="quiz-feedback" class="hidden p-4 rounded-md mb-6 border font-medium text-sm transition-all duration-300">
+                            <!-- Feedback text goes here -->
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex justify-end border-t border-slate-200 dark:border-slate-700 pt-6">
+                            <button id="quiz-next-btn" class="hidden bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-md font-bold transition flex items-center gap-2">
+                                <span>السؤال التالي</span>
+                                <i class="fas fa-arrow-left text-sm"></i>
+                            </button>
+                            <button id="quiz-restart-btn" class="hidden bg-slate-600 hover:bg-slate-700 text-white px-6 py-2 rounded-md font-bold transition flex items-center gap-2">
+                                <i class="fas fa-redo text-sm"></i>
+                                <span>إعادة الاختبار</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Book Footer / Stamp -->
+                <div class="mt-20 text-center font-sans text-sm text-slate-500 border-t border-slate-300 dark:border-slate-700 pt-8 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#e4dbca] dark:bg-dark-bg px-4">
+                        <i class="fas fa-feather-alt text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <p class="font-bold text-lg text-primary-800 dark:text-primary-400 mb-1">تمت المحاضرة بحمد الله</p>
+                    <p>إعداد: قيس جازي &copy; 2026</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // 1. Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            if (htmlElement.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+            } else {
+                localStorage.theme = 'light';
+            }
+        });
+
+        // 2. Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // 3. Fade-in on Scroll Observer
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // 4. Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.add('opacity-100');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.remove('opacity-100');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 5. Interactive Quiz Logic (25 Questions)
+        const quizData = [
+            {
+                q: "بناءً على المفهوم الأكاديمي، كيف يُعرّف 'اتخاذ القرار'؟",
+                options: [
+                    "حدث لحظي ينتهي بمجرد اختيار البديل.",
+                    "عملية ديناميكية ومستمرة للاختيار الواعي لأفضل بديل.",
+                    "رد فعل عاطفي سريع تجاه أزمة مفاجئة.",
+                    "التهرب من المسؤولية وترك الأمور للصدفة."
+                ],
+                correctIndex: 1,
+                rationale: "اتخاذ القرار هو سلسلة متصلة من التفكير، التحليل، والمقارنة وصولاً للتنفيذ والمتابعة وليس مجرد حدث لحظي."
+            },
+            {
+                q: "من الأخطاء الشائعة الاعتقاد بأن 'عدم اتخاذ القرار' يبقيك في أمان. علمياً وإدارياً، ماذا يمثل عدم اتخاذ القرار؟",
+                options: [
+                    "هو أفضل طريقة لتجنب المخاطر والمشاكل.",
+                    "هو مرحلة متقدمة من مراحل العصف الذهني.",
+                    "هو بحد ذاته قرار بالبقاء في الوضع الراهن.",
+                    "هو تأجيل ذكي يضمن لك النجاح دائماً."
+                ],
+                correctIndex: 2,
+                rationale: "التهرب من القرار يعني أنك قررت لا إرادياً الخضوع للظروف الحالية وفقدان السيطرة على المسار."
+            },
+            {
+                q: "ما هي الخطوة الأولى والأساسية في خوارزمية عملية اتخاذ القرار؟",
+                options: [
+                    "جمع المعلومات والبيانات عن المشكلة.",
+                    "الشعور بالمشكلة وتحديدها بدقة.",
+                    "طرح البدائل وتوليد الحلول.",
+                    "تقييم الإيجابيات والسلبيات."
+                ],
+                correctIndex: 1,
+                rationale: "استشعار وجود فجوة بين الواقع والمأمول وتحديدها بشكل دقيق هو نقطة الانطلاق (نصف الحل)."
+            },
+            {
+                q: "عند تحديد المشكلة، لماذا يجب التفريق بين 'العَرَض' (Symptom) و'السبب الجذري' (Root Cause)؟",
+                options: [
+                    "لأن علاج العَرَض يحل المشكلة بشكل نهائي ودائم.",
+                    "لأن السبب الجذري يكون دائماً واضحاً ولا يحتاج إلى تحليل.",
+                    "لأن الخلط بينهما يؤدي إلى قرارات كارثية وحلول مؤقتة.",
+                    "لأن الأعراض ليس لها أي علاقة بالمشكلة الأصلية."
+                ],
+                correctIndex: 2,
+                rationale: "إذا بنيت قرارك على معالجة الظاهرة السطحية (العرض)، ستعود المشكلة للظهور مجدداً وبشكل أقوى."
+            },
+            {
+                q: "في خطوة 'طرح البدائل (توليد الحلول)'، ما هي القاعدة الذهبية التي يجب اتباعها (العصف الذهني)؟",
+                options: [
+                    "نقد ورفض أي فكرة تبدو غريبة فوراً.",
+                    "وضع أكبر عدد ممكن من الحلول بدون نقد أو رفض مبدئي.",
+                    "الاكتفاء ببديلين فقط لتسهيل الاختيار.",
+                    "اختيار الحل الأسهل مباشرة وتجاهل بقية الحلول."
+                ],
+                correctIndex: 1,
+                rationale: "الهدف هنا هو 'الكم' لتوليد أكبر قدر من الأفكار، بينما يأتي دور 'الكيف' والنقد لاحقاً في مرحلة التقييم."
+            },
+            {
+                q: "من ركائز السلوك الفردي أمام الموقف المعقد 'إدراك الموقف'. ماذا نعني بذلك أكاديمياً؟",
+                options: [
+                    "الاستشعار بوجود خلل أو موقف يتطلب تدخلاً.",
+                    "التشخيص الدقيق للسبب الجذري للمشكلة.",
+                    "محاكمة الحلول عقلياً لمعرفة تكلفتها.",
+                    "تنفيذ الخطة البديلة فوراً."
+                ],
+                correctIndex: 0,
+                rationale: "الإدراك هو 'رادار' العقل الذي ينبهك لوجود انحراف عن المسار الطبيعي يستوجب التعامل معه."
+            },
+            {
+                q: "ما هو الخطر الأكبر الذي يواجه متخذ القرار إذا تجاهل خطوة 'جمع المعلومات والبيانات'؟",
+                options: [
+                    "استهلاك الكثير من الوقت بلا فائدة.",
+                    "توليد عدد كبير جداً من البدائل المزعجة.",
+                    "بناء قرار على معلومات ناقصة أو مضللة.",
+                    "التوصل إلى قرار مثالي وخالٍ من العيوب."
+                ],
+                correctIndex: 2,
+                rationale: "جودة القرار تتناسب طردياً مع جودة وكمية المعلومات الصحيحة التي بني عليها."
+            },
+            {
+                q: "في 'محكمة العقل' (خطوة تقييم البدائل)، ما هي المعايير الأساسية التي نستخدمها لوزن الخيارات؟",
+                options: [
+                    "سرعة التنفيذ فقط بغض النظر عن النتائج.",
+                    "مدى قبول الأصدقاء للبديل.",
+                    "اختيار البديل الذي لا يتطلب أي مجهود بدني.",
+                    "وزن الإيجابيات (المنافع) مقابل السلبيات (التكاليف والمخاطر)."
+                ],
+                correctIndex: 3,
+                rationale: "كل خيار يجب أن يوضع في الميزان لتحديد مدى جواهريته وقابليته للتنفيذ مقارنة بمخاطره."
+            },
+            {
+                q: "هل يوجد في الواقع الإداري والشخصي قرار 'مثالي' بنسبة 100% وخالٍ تماماً من أي سلبيات؟",
+                options: [
+                    "نعم، إذا اتبعنا خطوات اتخاذ القرار بدقة متناهية.",
+                    "لا، القرار الناجح هو 'القرار المُرضي والأنسب' للظروف الحالية.",
+                    "نعم، ولكن فقط للمدراء وأصحاب الخبرات الطويلة.",
+                    "لا، جميع القرارات خاطئة ويجب الاعتماد على الحظ."
+                ],
+                correctIndex: 1,
+                rationale: "نحن نبحث عن الحل الذي يحقق أكبر قدر من المنافع ونرضى به ونتقبل بعض السلبيات البسيطة المحسوبة."
+            },
+            {
+                q: "لماذا تعتبر خطوة المتابعة والتقييم (Feedback Loop) حتمية بعد تنفيذ القرار؟",
+                options: [
+                    "لتأخير إعلان النتائج النهائية للمشروع.",
+                    "للبحث عن أخطاء الآخرين وإلقاء اللوم عليهم.",
+                    "لأن البيئة تتغير وقد نحتاج لتصحيح المسار والتعلم للمستقبل.",
+                    "لإقناع الآخرين بأن قرارنا كان مثالياً."
+                ],
+                correctIndex: 2,
+                rationale: "التقييم المستمر يغذي خبراتك ويسمح لك باكتشاف الانحرافات مبكراً وتعديل الخطة قبل تفاقم الخسائر."
+            },
+            {
+                q: "'المشكلة' في سياق اتخاذ القرار تُعرّف بشكل علمي بأنها:",
+                options: [
+                    "صعوبة مستحيلة الحل تواجه الفرد في حياته.",
+                    "فجوة بين ما هو كائن فعلاً وما يجب أن يكون.",
+                    "موقف يتطلب الاستعانة بمدير أو مستشار لحله.",
+                    "أي حدث يسبب إزعاجاً عاطفياً مؤقتاً."
+                ],
+                correctIndex: 1,
+                rationale: "المشكلة هي ببساطة الانحراف عن المسار المخطط له، أو الفجوة بين الواقع والمأمول."
+            },
+            {
+                q: "لماذا يُطلق على اتخاذ القرار مصطلح 'عملية' (Process) وليس 'حدثاً' (Event)؟",
+                options: [
+                    "لأنه يتكون من سلسلة خطوات متتابعة ومستمرة.",
+                    "لأنه يحدث مرة واحدة فقط في العمر.",
+                    "لأنه يتم بشكل عشوائي دون تفكير مسبق.",
+                    "لأنه يعتمد حصراً على العواطف والانفعالات."
+                ],
+                correctIndex: 0,
+                rationale: "العملية (Process) تعني وجود خطوات منطقية متسلسلة تعتمد كل خطوة فيها على سابقتها، ولا تنتهي باختيار بديل."
+            },
+            {
+                q: "إذا تمت صياغة وتحديد المشكلة (الخطوة 1) بشكل خاطئ، فما هي النتيجة الحتمية؟",
+                options: [
+                    "يمكن تصحيحها بسهولة في خطوة تقييم البدائل.",
+                    "فشل جميع الخطوات اللاحقة مهما كانت دقيقة.",
+                    "سيكون القرار مثالياً لأن الخطوات الأخرى ستعوض الخطأ.",
+                    "لن يؤثر ذلك على جودة القرار النهائي إطلاقاً."
+                ],
+                correctIndex: 1,
+                rationale: "التحديد الخاطئ للمشكلة يعني أنك تجمع معلومات وتبحث عن حلول لمشكلة غير موجودة أساساً."
+            },
+            {
+                q: "عند 'جمع المعلومات والبيانات' (الخطوة 2)، أي نوع من المعلومات يجب التركيز عليه؟",
+                options: [
+                    "البيانات الكمية (الأرقام) فقط لأنها الأدق.",
+                    "البيانات النوعية (الآراء والخبرات) فقط.",
+                    "البيانات الكمية والنوعية معاً للحصول على صورة شاملة.",
+                    "تجنب جمع البيانات لتوفير الوقت لاتخاذ القرار."
+                ],
+                correctIndex: 2,
+                rationale: "القرار السليم يعتمد على توازن بين الحقائق الرقمية (الكمية) والخبرات والآراء (النوعية)."
+            },
+            {
+                q: "في خطوة 'تقييم البدائل'، ما هو المعيار الذي يحدد ما إذا كان البديل قابلاً للتطبيق العملي أم لا؟",
+                options: [
+                    "معيار القابلية للتنفيذ (Feasibility).",
+                    "معيار الإبداع (Creativity).",
+                    "معيار السرعة المطلقة.",
+                    "معيار رضا الجميع."
+                ],
+                correctIndex: 0,
+                rationale: "الجدوى والقابلية للتنفيذ (Feasibility) تقيس مدى توافق البديل مع الموارد والوقت والقدرات المتاحة فعلياً."
+            },
+            {
+                q: "ماذا يُطلق على القرار الذي يحقق أكبر قدر من المنافع ضمن الموارد المتاحة رغم وجود بعض السلبيات؟",
+                options: [
+                    "القرار المثالي 100%.",
+                    "القرار العشوائي.",
+                    "القرار المُرضي والأنسب (Satisficing Decision).",
+                    "القرار العاطفي."
+                ],
+                correctIndex: 2,
+                rationale: "في الواقع العملي، لا يوجد كمال. نحن نختار الأنسب لظروفنا الحالية والذي يحل المشكلة بأقل الأضرار."
+            },
+            {
+                q: "لتنفيذ القرار بنجاح (الخطوة 6)، ما هو العنصر الأهم المطلوب إعداده؟",
+                options: [
+                    "توليد بدائل جديدة.",
+                    "وضع خطة عمل (Action Plan) وتخصيص الموارد.",
+                    "تجاهل السلبيات المحتملة للقرار.",
+                    "البحث عن مشكلة أخرى لحلها."
+                ],
+                correctIndex: 1,
+                rationale: "التنفيذ ليس مجرد نية، بل يتطلب خطوات عملية واضحة (خطة)، وجدولاً زمنياً، وموارد للعمل."
+            },
+            {
+                q: "أي من الفوائد التالية تعكس أهمية مهارة اتخاذ القرار في 'توفير الوقت والجهد'؟",
+                options: [
+                    "خلق مشكلات جديدة لحلها باستمرار.",
+                    "تأجيل المهام الصعبة لتجنب الإرهاق.",
+                    "القضاء على التردد ودوامة التفكير المفرط (Overthinking).",
+                    "الاعتماد على الآخرين في إنجاز أعمالك."
+                ],
+                correctIndex: 2,
+                rationale: "الشخص القادر على الحسم يتجنب إهدار طاقته ووقته في الحيرة المستمرة، مما يرفع كفاءته وإنتاجيته."
+            },
+            {
+                q: "إذا كان لديك مسار واحد فقط إجباري ولا تملك أي خيارات أخرى، هل تعتبر في حالة اتخاذ قرار؟",
+                options: [
+                    "نعم، هذا يعتبر أسهل أنواع القرارات.",
+                    "نعم، لأنك مجبر على التنفيذ.",
+                    "لا، لأن اتخاذ القرار يشترط حتمياً وجود بديلين (خيارات) على الأقل.",
+                    "لا، لأن اتخاذ القرار يتطلب دائماً 10 بدائل فأكثر."
+                ],
+                correctIndex: 2,
+                rationale: "غياب البدائل يعني غياب عملية الاختيار، وبالتالي أنت في حالة 'تنفيذ مسار حتمي' أو 'إجبار' وليس اتخاذ قرار."
+            },
+            {
+                q: "طالب يعاني من تدني علاماته بسبب ضعف تأسيسه القديم في المادة. 'تدني العلامات' في هذه الحالة يمثل:",
+                options: [
+                    "السبب الجذري للمشكلة.",
+                    "العَرَض السطحي (Symptom).",
+                    "البديل الأنسب.",
+                    "خطة العمل."
+                ],
+                correctIndex: 1,
+                rationale: "تدني العلامة هو مجرد مؤشر (عَرَض) ظهر على السطح نتيجة للمشكلة الحقيقية وهي (ضعف التأسيس)."
+            },
+            {
+                q: "ما هو الدور الذي تلعبه القيم والمبادئ الشخصية في عملية اتخاذ القرار؟",
+                options: [
+                    "تتدخل بشكل رئيسي عند 'تقييم البدائل' لاستبعاد ما يخالف الأخلاق.",
+                    "ليس لها أي دور ويجب تجاهلها تماماً.",
+                    "تُستخدم فقط في إدراك الموقف.",
+                    "هي التي تحدد كمية البيانات المجمعة."
+                ],
+                correctIndex: 0,
+                rationale: "القيم الشخصية والأخلاق تعمل كمصفاة (فلتر) أثناء محاكمة البدائل، فنستبعد البدائل غير الأخلاقية حتى لو كانت سهلة."
+            },
+            {
+                q: "لماذا يختلف 'إدراك الموقف' (استشعار المشكلة) من شخص لآخر رغم أنهم يواجهون نفس الظروف؟",
+                options: [
+                    "بسبب اختلاف الطقس والمناخ.",
+                    "بسبب اختلاف الخبرات السابقة والبيئة والتنشئة.",
+                    "لأن البعض لا يملك عاطفة.",
+                    "لأن إدراك الموقف خطوة اختيارية غير مهمة."
+                ],
+                correctIndex: 1,
+                rationale: "الخلفية الثقافية، التربية، والتجارب السابقة تجعلنا نرى الأمور ونقيّم خطورتها بعدسات مختلفة."
+            },
+            {
+                q: "من الأخطاء الشائعة والقاتلة في مرحلة 'طرح البدائل':",
+                options: [
+                    "طرح أفكار إبداعية خارج الصندوق.",
+                    "عدم انتقاد الأفكار أثناء العصف الذهني.",
+                    "الاكتفاء ببديلين متناقضين فقط (أبيض أو أسود) وإهمال الحلول الوسطية.",
+                    "البحث عن حلول بناءً على معلومات دقيقة."
+                ],
+                correctIndex: 2,
+                rationale: "حصر التفكير في التناقضات (إما نجاح باهر أو انسحاب كلي) يمنعك من رؤية حلول وسطية واقعية وفعالة."
+            },
+            {
+                q: "ماذا يجب أن تفعل إذا اكتشفت خلال 'المتابعة والتقييم' أن القرار الذي تم تنفيذه لم يحل المشكلة؟",
+                options: [
+                    "الاستمرار في التنفيذ بعناد حتى ينجح.",
+                    "إلقاء اللوم على البيئة المحيطة والانسحاب.",
+                    "تصحيح المسار فوراً أو العودة لاختيار بديل آخر بناءً على التغذية الراجعة.",
+                    "إخفاء الفشل والمضي قدماً وكأن شيئاً لم يحدث."
+                ],
+                correctIndex: 2,
+                rationale: "الميزة الحقيقية للمتابعة هي المرونة. الاعتراف بالخطأ وتصحيحه بناءً على المعطيات الجديدة هو جوهر الإدارة الناجحة."
+            },
+            {
+                q: "'القرار على الورق لا قيمة له بل يبقى مجرد أمنية'. هذه العبارة تؤكد على أهمية ومحورية أي خطوة؟",
+                options: [
+                    "الخطوة الأولى: تحديد المشكلة.",
+                    "الخطوة الثالثة: طرح البدائل.",
+                    "الخطوة الخامسة: اختيار أفضل بديل.",
+                    "الخطوة السادسة: التنفيذ والمتابعة."
+                ],
+                correctIndex: 3,
+                rationale: "مهما كانت جودة التخطيط والاختيار رائعة، بدون تنفيذ فعلي ومتابعة على أرض الواقع، لن يتحقق أي شيء."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isAnswered = false;
+
+        const qProgress = document.getElementById('quiz-progress');
+        const qScore = document.getElementById('quiz-score');
+        const qText = document.getElementById('quiz-question');
+        const qOptionsContainer = document.getElementById('quiz-options');
+        const qFeedback = document.getElementById('quiz-feedback');
+        const qNextBtn = document.getElementById('quiz-next-btn');
+        const qRestartBtn = document.getElementById('quiz-restart-btn');
+
+        function loadQuestion() {
+            isAnswered = false;
+            qFeedback.classList.add('hidden');
+            qNextBtn.classList.add('hidden');
+            qRestartBtn.classList.add('hidden');
+            
+            const currentQ = quizData[currentQuestionIndex];
+            qProgress.innerText = `السؤال ${currentQuestionIndex + 1} من ${quizData.length}`;
+            qText.innerText = currentQ.q;
+            
+            qOptionsContainer.innerHTML = '';
+            currentQ.options.forEach((opt, index) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'p-4 border border-slate-200 dark:border-slate-600 rounded-md cursor-pointer hover:bg-primary-50 dark:hover:bg-slate-700 transition flex items-start gap-3 bg-white dark:bg-slate-800';
+                optDiv.onclick = () => checkAnswer(index, optDiv);
+                
+                optDiv.innerHTML = `
+                    <div class="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-500 flex-shrink-0 mt-0.5 flex items-center justify-center option-circle transition-colors"></div>
+                    <span class="text-slate-700 dark:text-slate-300 font-medium">${opt}</span>
+                `;
+                qOptionsContainer.appendChild(optDiv);
+            });
+        }
+
+        function checkAnswer(selectedIndex, optElement) {
+            if (isAnswered) return;
+            isAnswered = true;
+            
+            const currentQ = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQ.correctIndex;
+            const allOptions = qOptionsContainer.children;
+            
+            // Disable all options and show colors
+            for (let i = 0; i < allOptions.length; i++) {
+                allOptions[i].classList.remove('cursor-pointer', 'hover:bg-primary-50', 'dark:hover:bg-slate-700');
+                if (i === currentQ.correctIndex) {
+                    allOptions[i].classList.add('bg-green-50', 'border-green-400', 'dark:bg-green-900/30', 'dark:border-green-600');
+                    allOptions[i].querySelector('.option-circle').innerHTML = '<i class="fas fa-check text-green-600 dark:text-green-400 text-sm"></i>';
+                    allOptions[i].querySelector('.option-circle').classList.add('border-green-500');
+                    allOptions[i].querySelector('.option-circle').classList.remove('border-slate-300', 'dark:border-slate-500');
+                } else if (i === selectedIndex && !isCorrect) {
+                    allOptions[i].classList.add('bg-red-50', 'border-red-400', 'dark:bg-red-900/30', 'dark:border-red-600');
+                    allOptions[i].querySelector('.option-circle').innerHTML = '<i class="fas fa-times text-red-600 dark:text-red-400 text-sm"></i>';
+                    allOptions[i].querySelector('.option-circle').classList.add('border-red-500');
+                    allOptions[i].querySelector('.option-circle').classList.remove('border-slate-300', 'dark:border-slate-500');
+                }
+            }
+
+            // Show feedback
+            qFeedback.classList.remove('hidden');
+            if (isCorrect) {
+                score++;
+                qScore.innerText = `النتيجة: ${score}`;
+                qFeedback.className = 'p-4 rounded-md mb-6 border font-medium text-sm bg-green-100 border-green-300 text-green-800 dark:bg-green-900/40 dark:border-green-700 dark:text-green-200';
+                qFeedback.innerHTML = `<i class="fas fa-check-circle ml-1"></i> <strong>إجابة صحيحة!</strong> <br><span class="mt-2 block">${currentQ.rationale}</span>`;
+            } else {
+                qFeedback.className = 'p-4 rounded-md mb-6 border font-medium text-sm bg-red-100 border-red-300 text-red-800 dark:bg-red-900/40 dark:border-red-700 dark:text-red-200';
+                qFeedback.innerHTML = `<i class="fas fa-times-circle ml-1"></i> <strong>إجابة خاطئة!</strong> <br><span class="mt-2 block">${currentQ.rationale}</span>`;
+            }
+
+            // Next or Restart button
+            if (currentQuestionIndex < quizData.length - 1) {
+                qNextBtn.classList.remove('hidden');
+            } else {
+                qRestartBtn.classList.remove('hidden');
+                qText.innerText = `انتهى الاختبار! نتيجتك النهائية: ${score} من ${quizData.length}`;
+                
+                // Show final result message based on score
+                const percentage = (score / quizData.length) * 100;
+                let finalMessage = "";
+                if (percentage >= 90) finalMessage = "ممتاز جداً! أنت تتقن مهارة اتخاذ القرار بامتياز.";
+                else if (percentage >= 70) finalMessage = "جيد جداً! لديك فهم عميق للمادة.";
+                else if (percentage >= 50) finalMessage = "مقبول، ولكن ننصحك بمراجعة الشرح الأكاديمي مرة أخرى.";
+                else finalMessage = "لا بأس، المحاولة القادمة ستكون أفضل. يرجى قراءة الفصل بتمعن أكثر.";
+
+                qFeedback.innerHTML = `<strong>النتيجة النهائية: ${percentage}%</strong><br><span class="mt-2 block">${finalMessage}</span>`;
+                qFeedback.className = 'p-4 rounded-md mb-6 border font-medium text-sm bg-blue-100 border-blue-300 text-blue-800 dark:bg-blue-900/40 dark:border-blue-700 dark:text-blue-200 text-center text-lg';
+            }
+        }
+
+        qNextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            loadQuestion();
+        });
+
+        qRestartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            qScore.innerText = `النتيجة: 0`;
+            loadQuestion();
+        });
+
+        // Initialize quiz
+        if(document.getElementById('quiz-container')) {
+             loadQuestion();
+        }
+    </script>
+</body>
+</html>
