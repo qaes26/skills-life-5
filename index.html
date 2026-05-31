@@ -5,15 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مهارة اتخاذ القرار - الفصل الخامس | إعداد قيس جازي</title>
     
-    <!-- Google Fonts: Tajawal for headings, Amiri for book text -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -26,9 +23,9 @@
                     },
                     colors: {
                         primary: {
-                            50: '#f8f5f0', /* Paper light */
+                            50: '#f8f5f0', 
                             100: '#efe8dd',
-                            500: '#8b5a2b', /* Classic ink/leather brown */
+                            500: '#8b5a2b', 
                             600: '#704214',
                             700: '#5c3317',
                             900: '#3e2723',
@@ -48,7 +45,6 @@
         }
     </script>
 
-    <!-- Custom CSS for Book Theme and Animations -->
     <style>
         body {
             transition: background-color 0.3s, color 0.3s;
@@ -161,15 +157,12 @@
 </head>
 <body class="bg-[#e4dbca] dark:bg-dark-bg text-slate-800 dark:text-slate-200 transition-colors duration-300 antialiased bg-paper bg-repeat">
 
-    <!-- Scroll Progress Bar -->
     <div id="progress-bar"></div>
 
-    <!-- Floating Back to Top Button -->
     <button id="backToTop" class="fixed bottom-8 left-8 bg-primary-600 text-white p-4 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-primary-700 hover:scale-110 z-50">
         <i class="fas fa-chevron-up text-xl"></i>
     </button>
 
-    <!-- Navigation / Book Bookmark Style -->
     <nav class="fixed w-full z-40 bg-[#f8f5f0]/95 dark:bg-[#1a1a1a]/95 backdrop-blur shadow-md border-b-2 border-primary-500/30 transition-colors">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
@@ -184,7 +177,6 @@
                 </div>
                 
                 <div class="flex items-center gap-4">
-                    <!-- Dark Mode Toggle -->
                     <button id="themeToggle" class="p-2 rounded-full border border-primary-300 dark:border-slate-600 text-primary-700 dark:text-slate-300 hover:bg-primary-100 dark:hover:bg-slate-800 transition">
                         <i class="fas fa-moon dark:hidden"></i>
                         <i class="fas fa-sun hidden dark:block"></i>
@@ -194,16 +186,13 @@
         </div>
     </nav>
 
-    <!-- Main Book Container -->
     <div class="pt-24 pb-12 px-4 sm:px-6">
         <main class="max-w-4xl mx-auto bg-white dark:bg-dark-paper book-page rounded-lg min-h-screen relative font-serif text-lg leading-relaxed text-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
             
-            <!-- Book Spine Visual -->
             <div class="book-spine"></div>
 
             <div class="p-8 md:p-16 lg:px-20 z-20 relative">
                 
-                <!-- Book Title / Hero -->
                 <header class="text-center mb-16 fade-in-up border-b-4 border-double border-primary-700 dark:border-primary-500 pb-10">
                     <p class="text-sm font-sans font-bold text-primary-600 dark:text-primary-400 mb-4 tracking-widest">المقرر الأكاديمي: مهارات حياتية</p>
                     <h1 class="text-5xl md:text-6xl font-sans font-black mb-6 text-primary-900 dark:text-white leading-tight">
@@ -215,15 +204,11 @@
                         <hr class="w-16 border-primary-500">
                     </div>
                     <p class="mt-8 text-xl max-w-2xl mx-auto">
-                        مرحباً بك في هذه المحاضرة الشاملة. سنتعمق اليوم في دراسة واحدة من أهم المهارات الأكاديمية والحياتية. اقرأ بتمعن لفهم التفاصيل وليس للحفظ فقط.
+                        مرحباً بك. تم إعداد هذا الشرح المرجعي بدقة ليتطابق حصرياً مع المقرر الجامعي. اقرأ بتمعن لفهم التفاصيل واستيعاب الجوانب الأكاديمية العميقة لمهارة اتخاذ القرار.
                     </p>
                 </header>
 
-                <!-- ==========================================
-                     TABLE OF CONTENTS (INDEX BOX)
-                     ========================================== -->
                 <div class="fade-in-up mb-16 bg-[#fdfaf1] dark:bg-slate-800/50 p-8 rounded-sm border border-slate-300 dark:border-slate-700 shadow-inner relative">
-                    <!-- Decorative pins -->
                     <div class="absolute top-3 right-3 w-2 h-2 rounded-full bg-slate-400"></div>
                     <div class="absolute top-3 left-3 w-2 h-2 rounded-full bg-slate-400"></div>
                     <div class="absolute bottom-3 right-3 w-2 h-2 rounded-full bg-slate-400"></div>
@@ -235,248 +220,195 @@
                     
                     <ul class="space-y-4 font-sans font-medium text-slate-700 dark:text-slate-300 text-lg px-2 md:px-8">
                         <li class="flex items-end">
-                            <a href="#definition" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>مفهوم اتخاذ القرار</a>
+                            <a href="#definition" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>مفهوم القرار (حبيب وأبو حجر)</a>
                             <div class="leader-dots"></div>
                             <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 145</span>
                         </li>
                         <li class="flex items-end">
-                            <a href="#importance" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>أهمية مهارة اتخاذ القرار</a>
+                            <a href="#importance" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>أهمية مهارة إتخاذ القرار</a>
                             <div class="leader-dots"></div>
                             <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 146</span>
                         </li>
                         <li class="flex items-end">
-                            <a href="#behavior" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>السلوك الفردي أمام الموقف المعقد</a>
+                            <a href="#behavior" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>عملية صناعة واتخاذ القرار</a>
                             <div class="leader-dots"></div>
                             <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 147</span>
                         </li>
                         <li class="flex items-end">
-                            <a href="#steps" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>الخطوات الشاملة لعملية اتخاذ القرار</a>
+                            <a href="#steps" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-bookmark text-primary-500 ml-2 text-sm"></i>خطوات اتخاذ القرار الخمسة</a>
                             <div class="leader-dots"></div>
                             <span class="whitespace-nowrap font-bold text-primary-700 dark:text-primary-400">ص 148 - 152</span>
                         </li>
                         <li class="flex items-end mt-6 pt-4 border-t border-slate-200 dark:border-slate-700">
-                            <a href="#review" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-brain text-primary-500 ml-2 text-sm"></i>اختبر فهمك (25 سؤالاً تفاعلياً)</a>
+                            <a href="#review" class="hover:text-primary-600 transition whitespace-nowrap"><i class="fas fa-brain text-primary-500 ml-2 text-sm"></i>اختبر فهمك (25 سؤالاً أكاديمياً)</a>
                             <div class="leader-dots border-b-0"></div>
                             <span class="whitespace-nowrap text-sm text-slate-500">مرفق</span>
                         </li>
                     </ul>
                 </div>
 
-                <!-- ==========================================
-                     SECTION 1: Definition (Page 145)
-                     ========================================== -->
                 <section id="definition" class="fade-in-up scroll-mt-24 mb-16">
                     <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
                         <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">١</span>
-                        مفهوم اتخاذ القرار (ص 145)
+                        مفهوم القرار (ص 145)
                     </h2>
                     
-                    <div class="pl-4 border-r-4 border-primary-500 dark:border-primary-400 mb-8 py-2">
-                        <p class="text-xl font-bold mb-2">التعريف المبسط:</p>
-                        <p class="italic text-slate-700 dark:text-slate-300">"عملية الاختيار الواعي لأفضل بديل من بين مجموعة من البدائل المتاحة للوصول إلى هدف معين أو حل مشكلة ما".</p>
-                    </div>
-
                     <div class="space-y-4 mb-8 text-justify">
-                        <p><strong>الشرح الأكاديمي:</strong> من الناحية الأكاديمية، اتخاذ القرار ليس مجرد "لحظة" نختار فيها، بل هو <strong>عملية ديناميكية ومستمرة</strong>. لماذا نطلق عليها "عملية" (Process) وليس "حدثاً" (Event)؟ لأنها تتطلب سلسلة مترابطة من التفكير، التحليل، المقارنة، ثم الاختيار، ولا تنتهي عند الاختيار، بل تمتد إلى التنفيذ وتحمل المسؤولية.</p>
-                        <p>في علم الإدارة وعلم النفس، يُنظر إلى اتخاذ القرار على أنه <strong>"جوهر العملية الإدارية والسلوكية"</strong>. فالإنسان يواجه مفترقات طرق مستمرة، والقدرة على فرز المعطيات واستخدام التفكير النقدي هي ما يحدد جودة القرار.</p>
-                        <p class="text-primary-700 dark:text-primary-400 font-bold">عنصر أساسي: لا يوجد قرار بدون "بدائل". إذا كان لديك خيار واحد فقط، فأنت في حالة إجبار ولست متخذاً لقرار.</p>
+                        <p><strong>تعريف مجدي حبيب (2001):</strong> القرار عبارة عن السلوك الإنساني الذي يصدره الفرد نتيجة مواجهته موقفاً معيناً، وهو عملية ديناميكية تعبر عن التفاعل بين عناصر القرار وأهدافه، حيث يُحدد فيها ما يجب وما لا يجب فعله للوصول إلى وضع معين وإلى نتيجة محددة ونهائية. فهو الاختيار المُدرك بين البدائل المتاحة في موقف معين.</p>
+                        <p><strong>تعريف فايز أبو حجر (2005 - 2006):</strong> القرار هو المفاضلة بين حلول بديلة لمواجهة مشكلة محددة، وهو عملية دينامية مستمرة تهدف إلى إحداث تغييرات جوهرية أو الوصول إلى نتائج إيجابية أو حل مناسب بالاعتماد على معلومات وبيانات صحيحة.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
-                        <div class="bg-[#f0f9f0] dark:bg-green-900/10 p-5 border border-green-200 dark:border-green-800 rounded">
-                            <h4 class="font-bold text-green-800 dark:text-green-400 mb-2"><i class="fas fa-university ml-2"></i>مثال جامعي:</h4>
-                            <p class="text-sm">أنت تختار مادة اختيارية: (أ) سهلة ومملة، (ب) صعبة ومفيدة، (ج) تتعارض مع عملك. دراسة الإيجابيات والسلبيات واختيار (ب) لرفع كفاءتك، هو التطبيق الحرفي للقرار.</p>
-                        </div>
                         <div class="bg-[#fff9f0] dark:bg-amber-900/10 p-5 border border-amber-200 dark:border-amber-800 rounded">
-                            <h4 class="font-bold text-amber-800 dark:text-amber-400 mb-2"><i class="fas fa-exclamation-triangle ml-2"></i>تنبيه للامتحان:</h4>
-                            <p class="text-sm">قد يأتيك سؤال: "اتخاذ القرار هو حدث لحظي ينتهي بالاختيار". <strong>خطأ</strong>. هو عملية مستمرة تبدأ بالتفكير وتستمر بالمتابعة.</p>
+                            <h4 class="font-bold text-amber-800 dark:text-amber-400 mb-2"><i class="fas fa-exclamation-triangle ml-2"></i>أهمية امتحانية (الفرق الجوهري):</h4>
+                            <p class="text-sm leading-relaxed">
+                                يرى مجدي حبيب أن هناك فرقاً جوهرياً بين <strong>صانع القرار</strong> و <strong>متخذ القرار</strong>: <br>
+                                - <strong>صانع القرار:</strong> هو الذي يحدد القرار وفقاً لشروط معينة يصوغها بناءً على الظروف والإمكانات (يسن القرار).<br>
+                                - <strong>متخذ القرار:</strong> هو الذي يختار القرار الذي يناسبه في ضوء الشروط الموضوعة مسبقاً، ويقوم بتنفيذه.
+                            </p>
+                        </div>
+                        <div class="bg-[#f0f9f0] dark:bg-green-900/10 p-5 border border-green-200 dark:border-green-800 rounded">
+                            <h4 class="font-bold text-green-800 dark:text-green-400 mb-2"><i class="fas fa-brain ml-2"></i>نموذج تعقب التجهيز:</h4>
+                            <p class="text-sm leading-relaxed">
+                                يشير <strong>محمد حسانين (2007)</strong> إلى أن فكرة أسلوب اتخاذ القرار انبثقت من فحص "البروتوكولات اللفظية" في سياق (نموذج تعقب التجهيز). يكشف تحليل البروتوكولات عن التسلسل الفكري الذي يتبناه الفرد لاتخاذ القرار في ضوء اعتبارات ومعطيات المهمة.
+                            </p>
                         </div>
                     </div>
                 </section>
 
                 <hr class="border-t-2 border-dashed border-slate-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
 
-                <!-- ==========================================
-                     SECTION 2: Importance (Page 146)
-                     ========================================== -->
                 <section id="importance" class="fade-in-up scroll-mt-24 mb-16">
                     <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
                         <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">٢</span>
-                        أهمية مهارة اتخاذ القرار (ص 146)
+                        أهمية مهارة إتخاذ القرار (ص 146)
                     </h2>
 
                     <p class="mb-6 text-justify">
-                        القرارات هي التي ترسم شكل حياتنا. غياب هذه المهارة يعني التخبط، ضياع الفرص، والاعتماد على الآخرين. علمياً، تتلخص أهميتها في النقاط التالية:
+                        تؤدي <strong>المعلومات</strong> التي تتوافر للمتعلم دوراً أساسياً في صنع واتخاذ قراره، لأنها تحدد أبعاد مشكلته وتسهم في اقتراح الحلول البديلة. ويرى مؤلف الكتاب أن مهارة اتخاذ القرار تكتسب أهميتها مما يلي:
                     </p>
 
-                    <ul class="space-y-6">
-                        <li class="flex items-start gap-4">
-                            <i class="fas fa-bullseye text-primary-600 mt-1"></i>
-                            <div>
-                                <h3 class="font-sans font-bold text-xl mb-1 text-slate-900 dark:text-white">تحقيق الأهداف بفاعلية</h3>
-                                <p class="text-slate-700 dark:text-slate-400">بدون حسم، الأهداف مجرد أمنيات. اتخاذ القرار هو الجسر للعبور من التمني إلى التنفيذ الفعلي.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <i class="fas fa-hourglass-half text-primary-600 mt-1"></i>
-                            <div>
-                                <h3 class="font-sans font-bold text-xl mb-1 text-slate-900 dark:text-white">توفير الوقت والجهد</h3>
-                                <p class="text-slate-700 dark:text-slate-400">التردد آفة الإنجاز. القرار السريع والمدروس يمنع هدر الوقت في دوامة التفكير المفرط.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <i class="fas fa-shield-alt text-primary-600 mt-1"></i>
-                            <div>
-                                <h3 class="font-sans font-bold text-xl mb-1 text-slate-900 dark:text-white">التعامل مع الأزمات</h3>
-                                <p class="text-slate-700 dark:text-slate-400">القدرة السريعة على تحليل الموقف وقت الأزمة تقلل الخسائر وتمنحك مرونة عالية.</p>
-                            </div>
-                        </li>
+                    <ul class="space-y-4 list-disc list-inside text-justify">
+                        <li>تنشط <strong>التفكير الابتكاري والإبداعي والناقد</strong>.</li>
+                        <li>تساعد على إيجاد البدائل والفرضيات وتحليلها؛ لأن عملية التحليل تساعد على فحص واختبار صحة الفرضيات.</li>
+                        <li>تشبه <strong>التجريب</strong> في العلوم الطبيعية في المعامل والمختبرات.</li>
+                        <li>تجعلنا نسير في الاتجاه السليم لحل المشكلة وتلاشي أي خسائر قد تنجم عن حلول أخرى تؤدي إلى تفاقم المشكلة.</li>
                     </ul>
-
-                    <div class="mt-8 bg-slate-100 dark:bg-slate-800 p-6 rounded border-l-4 border-slate-400 italic">
-                        <strong>حقيقة أكاديمية هامة:</strong> يعتقد البعض أن "عدم اتخاذ قرار" يبقيهم في أمان، لكن علمياً، عدم اتخاذ القرار هو بحد ذاته "قرار" بالبقاء في الوضع الراهن، وهو يفقدك السيطرة على حياتك.
-                    </div>
                 </section>
 
                 <hr class="border-t-2 border-dashed border-slate-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
 
-                <!-- ==========================================
-                     SECTION 3: Behavior Process (Page 147)
-                     ========================================== -->
                 <section id="behavior" class="fade-in-up scroll-mt-24 mb-16">
                     <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-6 flex items-center gap-3">
                         <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">٣</span>
-                        السلوك الفردي أمام الموقف المعقد (ص 147)
+                        عملية صناعة واتخاذ القرار (ص 147)
                     </h2>
                     
-                    <p class="mb-8">يمر العقل البشري أمام أي موقف معقد بثلاث ركائز سلوكية متسلسلة:</p>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 font-sans text-center">
-                        <div class="border border-primary-300 dark:border-slate-600 p-4 rounded bg-[#fdfaf1] dark:bg-slate-800">
-                            <div class="w-10 h-10 mx-auto bg-primary-200 text-primary-800 rounded-full flex items-center justify-center font-bold mb-3">١</div>
-                            <h3 class="font-bold">إدراك الموقف</h3>
-                            <p class="text-xs text-slate-500 mt-1">الاستشعار بوجود خلل</p>
-                        </div>
-                        <div class="border border-primary-300 dark:border-slate-600 p-4 rounded bg-[#fdfaf1] dark:bg-slate-800">
-                            <div class="w-10 h-10 mx-auto bg-primary-200 text-primary-800 rounded-full flex items-center justify-center font-bold mb-3">٢</div>
-                            <h3 class="font-bold">تحديد المشكلة</h3>
-                            <p class="text-xs text-slate-500 mt-1">التشخيص الدقيق للسبب</p>
-                        </div>
-                        <div class="border border-primary-300 dark:border-slate-600 p-4 rounded bg-[#fdfaf1] dark:bg-slate-800">
-                            <div class="w-10 h-10 mx-auto bg-primary-200 text-primary-800 rounded-full flex items-center justify-center font-bold mb-3">٣</div>
-                            <h3 class="font-bold">تقييم البدائل</h3>
-                            <p class="text-xs text-slate-500 mt-1">وزن الخيارات المتاحة</p>
-                        </div>
+                    <div class="space-y-4 text-justify">
+                        <p>إن اتخاذ أو صنع القرارات عملية عقلية هامة، قد تكون بسيطة أو معقدة يتوسلها الفرد للوصول إلى انتقاء فكرة من بين أبدال. تشير <strong>فاطمة محمد (1989)</strong> إلى أن عملية اتخاذ القرار <strong>تتداخل فيها العوامل المعرفية وطرق اكتساب المعلومات والأداء العقلي والفكري</strong> للفرد وطريقته في معالجة المشكلات.</p>
+                        <p>وهي لا تتم عشوائياً وإنما هي <strong>نشاط عقلي معقد</strong> بهدف الاستجابة لموقف يتطلب اختيار أفضل السلوكيات كحل له من خلال إعادة التنظيم العقلي للمعلومات.</p>
                     </div>
 
-                    <div class="space-y-4 text-justify">
-                        <p><strong>أولاً: إدراك الموقف:</strong> لا يمكن اتخاذ قرار دون استشعار المشكلة. طالب يرى علامة (C) أمراً طبيعياً (إدراك منخفض)، وآخر يراها أزمة تتطلب حلاً (إدراك عالي).</p>
-                        <p><strong>ثانياً: تحديد المشكلة:</strong> وضع التشخيص. يجب التفريق بين العَرَض والسبب الجذري. رسوبك في الرياضيات هو (عَرَض)، أما المشكلة الأساسية قد تكون (ضعف التأسيس أو إهمال الواجبات).</p>
-                        <p><strong>ثالثاً: تقييم البدائل:</strong> استدعاء الحلول الممكنة ومحاكمتها عقلياً. أي بديل سيحقق أعلى منفعة بأقل تكلفة؟</p>
+                    <div class="mt-6 bg-[#fdfaf1] dark:bg-slate-800 border border-primary-300 dark:border-slate-600 p-6 rounded font-sans">
+                        <h4 class="font-bold text-primary-800 dark:text-primary-400 mb-3"><i class="fas fa-sitemap ml-2"></i> درجات التعقيد في القرار:</h4>
+                        <ul class="space-y-2">
+                            <li><i class="fas fa-angle-left text-primary-500 ml-2"></i><strong>الموقف البسيط:</strong> إذا كان هناك حل واحد معروف، يتم استدعاء هذا الحل من الذاكرة بسهولة.</li>
+                            <li><i class="fas fa-angle-left text-primary-500 ml-2"></i><strong>الموقف المعقد:</strong> إذا تعددت بدائل الحل، حيث يتطلب من الفرد وزن البدائل والمفاضلة بينها على أساس (المنفعة، أو تقليل الخسائر أو الخطر).</li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-white dark:bg-slate-700 border-r-4 border-primary-600 text-sm">
+                            سلوك الفرد المعقد المتمثل في إدراك وتحديد الموقف وتقييم البدائل لتحديد أحسنها يسمى <strong>"صنع القرار"</strong>. أما <strong>"اتخاذ القرار"</strong> فهو الخطوة الأخيرة (خطوة تحديد البديل أو الحل والتنفيذ).
+                        </div>
                     </div>
                 </section>
 
                 <hr class="border-t-2 border-dashed border-slate-300 dark:border-slate-700 my-12 w-1/2 mx-auto">
 
-                <!-- ==========================================
-                     SECTION 4: Steps of Decision Making (Pages 148-152)
-                     ========================================== -->
                 <section id="steps" class="fade-in-up scroll-mt-24 mb-16">
                     <h2 class="text-3xl font-sans font-bold text-primary-900 dark:text-white mb-8 flex items-center gap-3">
                         <span class="bg-primary-100 text-primary-700 dark:bg-slate-800 p-2 rounded text-lg border border-primary-200 dark:border-slate-600">٤</span>
-                        خطوات عملية اتخاذ القرار (ص 148 - 152)
+                        خطوات اتخاذ القرار (ص 148 - 152)
                     </h2>
+
+                    <p class="mb-6 text-justify">تتأثر عملية صنع واتخاذ القرارات بعوامل خارجية (بيئة المشكلة، الظروف، الأهداف) وعوامل داخلية (شخصية متخذ القرار، خبراته، ميوله). ولكي يتمكن الفرد من اتخاذ قرارات سليمة، عليه اتباع <strong>الخطوات الخمس</strong> التالية بانتظام:</p>
 
                     <div class="timeline mt-8">
                         
-                        <!-- Step 1 -->
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">1. الشعور بالمشكلة وتحديدها</h3>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">1. الخطوة الأولى: الدراسة</h3>
                             <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
-                                <p><strong>الأهمية:</strong> "التحديد الدقيق للمشكلة يعني الوصول إلى نصف الحل". المشكلة هي فجوة بين "ما هو كائن" و "ما يجب أن يكون". يجب صياغتها بوضوح وموضوعية وتجنب الخلط بين الظواهر والأسباب.</p>
+                                <p>وهي خطوة محورية تحتوي بداخلها على ثلاث مراحل هامة جداً:</p>
+                                <ul class="list-disc list-inside mt-2 space-y-1 pr-2">
+                                    <li><strong>تحديد المشكلة:</strong> تفهم حجم المشكلة، وصفها الدقيق، مكانها، والمؤثر الأول فيها.</li>
+                                    <li><strong>وضع البدائل:</strong> جمع مجموعة من البدائل القابلة للتطبيق (بإعطاء الوقت المناسب، دون استعجال، وبدون الشعور بالهزيمة لقلة/كثرة البدائل).</li>
+                                    <li><strong>الاختيار:</strong> حذف البدائل غير المناسبة واختيار بديل واحد بناءً على (إمكانية التطبيق الواقعي، السلبيات المحتملة، مدى التكلفة والتضحية).</li>
+                                </ul>
                             </div>
                         </div>
 
-                        <!-- Step 2 -->
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">2. جمع المعلومات والبيانات</h3>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">2. الخطوة الثانية: الاستشارة</h3>
                             <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
-                                <p><strong>الأهمية:</strong> القرار الخاطئ يُبنى على معلومات ناقصة. ابحث عن البيانات الكمية والنوعية (من أطراف المشكلة، متى بدأت، الموارد المتاحة). <em>مثال:</em> قبل تحويل التخصص، اجمع معلومات عن شروط التحويل وسوق العمل، ولا تعتمد فقط على شعورك بالملل.</p>
+                                <p>أمر الإسلام بالشورى (أهل الحل والعقد). الشورى <strong>ملزمة</strong> للقائد قليل الخبرة، و<strong>موجهة/معلمة</strong> للقائد الخبير الحكيم (إلا إن اتضح له جلياً خطأ رأي الشورى).</p>
+                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">يجب تجنب السلبيات مثل جعل الاستشارة لمجرد "المظهر"، ويجب اختيار المستشار المتصف بـ (العلم، الخبرة، السلطة لتدعيم القرار).</p>
                             </div>
                         </div>
 
-                        <!-- Step 3 -->
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">3. طرح البدائل (توليد الحلول)</h3>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">3. الخطوة الثالثة: الإعداد</h3>
                             <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
-                                <p><strong>العصف الذهني:</strong> وضع أكبر عدد ممكن من الحلول <em>بدون نقد مبدئي</em>. <strong>خطأ شائع:</strong> الاكتفاء ببديلين (إما الامتياز أو الانسحاب من الجامعة)، متجاهلاً الحلول الوسطى كتخفيف العبء الدراسي.</p>
+                                <p>المقصود بها <strong>إدخال القرار حيز التنفيذ</strong> بعد دراسة المشكلة واختيار البدائل والاستشارة. من محدداتها:</p>
+                                <ul class="list-disc list-inside mt-2 space-y-1 text-sm pr-2">
+                                    <li>اترك التردد تماماً في اتخاذ قرارك.</li>
+                                    <li>دافع عن قرارك كما تدافع عن ولدك.</li>
+                                    <li>توقع الأخطار التي يمكن أن تحدث.</li>
+                                    <li>ضع خطة واضحة ومواعيد معينة ومسؤولين للتنفيذ.</li>
+                                </ul>
                             </div>
                         </div>
 
-                        <!-- Step 4 -->
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">4. تقييم البدائل</h3>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">4. الخطوة الرابعة: التوضيح</h3>
                             <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
-                                <p><strong>محكمة العقل:</strong> وزن الإيجابيات (المنافع) والسلبيات (التكاليف والمخاطر) لكل بديل تم طرحه. هل البديل قابل للتنفيذ؟ وهل يحل المشكلة جذرياً؟</p>
+                                <p>يتم فيها <strong>توضيح القرار لجميع الناس والعاملين</strong>، لأن كثيراً من القرارات تفشل بسبب عدم تفهيم مرادها مما يؤدي لظهور التذمر. يجب على القائد شرح القرار بنفسه، ترويج الإيجابيات، وتوضيح سبب اختيار هذا القرار دون غيره.</p>
                             </div>
                         </div>
 
-                        <!-- Step 5 -->
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">5. اختيار أفضل بديل</h3>
-                            <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
-                                <p><strong>لحظة الحسم:</strong> اختيار البديل ذي أعلى مكاسب وأقل مخاطر. <em>ملاحظة دقيقة:</em> لا يوجد قرار مثالي 100%. القرار الناجح هو "القرار المُرضي والأنسب" للظروف الحالية، والذي يقضي على التردد.</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 6 -->
                         <div class="timeline-item mb-0">
-                            <div class="timeline-dot" style="border-color: #2e8b57;"></div>
-                            <h3 class="font-sans text-2xl font-bold text-[#2e8b57] dark:text-green-400 mb-3">6. التنفيذ والمتابعة والتقييم</h3>
+                            <div class="timeline-dot"></div>
+                            <h3 class="font-sans text-2xl font-bold text-primary-800 dark:text-primary-400 mb-3">5. الخطوة الخامسة: التقويم</h3>
                             <div class="text-justify bg-[#fdfbf7] dark:bg-transparent p-4 border border-slate-200 dark:border-slate-700 rounded-sm">
-                                <p>القرار على الورق مجرد أمنية. يتطلب خطة عمل. ولأن البيئة تتغير، فالمتابعة المستمرة تتيح تصحيح المسار والتعلم للمستقبل.</p>
+                                <p>الغرض منها مراقبة الأداء ومتابعته وعلاج السلبيات. المطلوب من القائد ليس التفتيش فقط بل <strong>المعايشة والانصهار مع المجموع</strong> في تطبيق القرار. (إذا لم تكن تعرف إلى أين تسير، فإنك ربما تنتهي إلى مكان آخر).</p>
                             </div>
                         </div>
 
                     </div>
                 </section>
 
-                <!-- ==========================================
-                     INTERACTIVE REVIEW SECTION (QUIZ)
-                     ========================================== -->
                 <section id="review" class="fade-in-up scroll-mt-24 pt-10 border-t-4 border-double border-primary-700 dark:border-slate-700 mt-16">
                     <h2 class="text-3xl font-sans font-bold mb-8 text-center dark:text-white text-primary-900">
-                        <i class="fas fa-tasks text-primary-600 mr-2"></i> اختبر فهمك (25 سؤالاً شاملاً)
+                        <i class="fas fa-tasks text-primary-600 mr-2"></i> اختبر فهمك (25 سؤالاً أكاديمياً)
                     </h2>
                     
                     <div id="quiz-container" class="bg-[#fdfbf7] dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-6 md:p-10 shadow-inner font-sans relative">
-                        <!-- Progress -->
                         <div class="flex justify-between items-center mb-6 text-sm font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 pb-4">
                             <span id="quiz-progress">السؤال 1 من 25</span>
                             <span id="quiz-score" class="text-primary-700 dark:text-primary-400">النتيجة: 0</span>
                         </div>
 
-                        <!-- Question -->
                         <h3 id="quiz-question" class="text-xl font-bold text-slate-800 dark:text-white mb-6 leading-relaxed">
                             جاري تحميل السؤال...
                         </h3>
 
-                        <!-- Options -->
                         <div id="quiz-options" class="space-y-3 mb-8">
-                            <!-- Options will be generated here by JS -->
-                        </div>
+                            </div>
 
-                        <!-- Feedback Area -->
                         <div id="quiz-feedback" class="hidden p-4 rounded-md mb-6 border font-medium text-sm transition-all duration-300">
-                            <!-- Feedback text goes here -->
-                        </div>
+                            </div>
 
-                        <!-- Controls -->
                         <div class="flex justify-end border-t border-slate-200 dark:border-slate-700 pt-6">
                             <button id="quiz-next-btn" class="hidden bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-md font-bold transition flex items-center gap-2">
                                 <span>السؤال التالي</span>
@@ -490,20 +422,18 @@
                     </div>
                 </section>
 
-                <!-- Book Footer / Stamp -->
                 <div class="mt-20 text-center font-sans text-sm text-slate-500 border-t border-slate-300 dark:border-slate-700 pt-8 relative">
                     <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#e4dbca] dark:bg-dark-bg px-4">
                         <i class="fas fa-feather-alt text-primary-600 dark:text-primary-400"></i>
                     </div>
                     <p class="font-bold text-lg text-primary-800 dark:text-primary-400 mb-1">تمت المحاضرة بحمد الله</p>
-                    <p>إعداد: قيس جازي &copy; 2026</p>
+                    <p>المقرر الجامعي - مهارات حياتية | إعداد: قيس جازي &copy; 2026</p>
                 </div>
 
             </div>
         </main>
     </div>
 
-    <!-- JavaScript for Interactivity -->
     <script>
         // 1. Dark Mode Toggle Logic
         const themeToggleBtn = document.getElementById('themeToggle');
@@ -561,282 +491,282 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // 5. Interactive Quiz Logic (25 Questions)
+        // 5. Interactive Quiz Logic (25 Academic Questions matched 100% to the book)
         const quizData = [
             {
-                q: "بناءً على المفهوم الأكاديمي، كيف يُعرّف 'اتخاذ القرار'؟",
+                q: "كيف يعرّف 'مجدي حبيب' القرار في الكتاب؟",
                 options: [
                     "حدث لحظي ينتهي بمجرد اختيار البديل.",
-                    "عملية ديناميكية ومستمرة للاختيار الواعي لأفضل بديل.",
+                    "عبارة عن السلوك الإنساني الذي يصدره الفرد نتيجة مواجهته موقفاً معيناً كعملية ديناميكية.",
                     "رد فعل عاطفي سريع تجاه أزمة مفاجئة.",
                     "التهرب من المسؤولية وترك الأمور للصدفة."
                 ],
                 correctIndex: 1,
-                rationale: "اتخاذ القرار هو سلسلة متصلة من التفكير، التحليل، والمقارنة وصولاً للتنفيذ والمتابعة وليس مجرد حدث لحظي."
+                rationale: "كما ورد في الكتاب (ص 145)، القرار عند مجدي حبيب هو سلوك إنساني ناتج عن مواجهة موقف، وعملية ديناميكية تعبر عن تفاعل عناصر القرار."
             },
             {
-                q: "من الأخطاء الشائعة الاعتقاد بأن 'عدم اتخاذ القرار' يبقيك في أمان. علمياً وإدارياً، ماذا يمثل عدم اتخاذ القرار؟",
+                q: "حسب ما ورد في المقرر الأكاديمي، ما هو الفرق بين (صانع القرار) و (متخذ القرار)؟",
                 options: [
-                    "هو أفضل طريقة لتجنب المخاطر والمشاكل.",
-                    "هو مرحلة متقدمة من مراحل العصف الذهني.",
-                    "هو بحد ذاته قرار بالبقاء في الوضع الراهن.",
-                    "هو تأجيل ذكي يضمن لك النجاح دائماً."
+                    "لا يوجد فرق بينهما، هما مصطلحان لنفس المعنى.",
+                    "صانع القرار هو من ينفذ، ومتخذ القرار هو من يتفرج.",
+                    "صانع القرار يحدد القرار وفق شروط يصوغها (يسن القرار)، أما متخذ القرار فهو من يختار القرار المناسب وينفذه.",
+                    "متخذ القرار هو الرئيس الأعلى فقط، وصانع القرار هو الموظف."
                 ],
                 correctIndex: 2,
-                rationale: "التهرب من القرار يعني أنك قررت لا إرادياً الخضوع للظروف الحالية وفقدان السيطرة على المسار."
+                rationale: "أكد مجدي حبيب على أن صانع القرار يضع الشروط والأسس، بينما متخذ القرار هو من يختار وينفذ في ضوء تلك الشروط (ص 145)."
             },
             {
-                q: "ما هي الخطوة الأولى والأساسية في خوارزمية عملية اتخاذ القرار؟",
+                q: "ما هو التعريف الذي قدمه 'فايز أبو حجر' لعملية القرار؟",
                 options: [
-                    "جمع المعلومات والبيانات عن المشكلة.",
-                    "الشعور بالمشكلة وتحديدها بدقة.",
-                    "طرح البدائل وتوليد الحلول.",
-                    "تقييم الإيجابيات والسلبيات."
+                    "عملية جمع المعلومات دون الوصول لنتيجة.",
+                    "المفاضلة بين حلول بديلة لمواجهة مشكلة محددة، وهي عملية دينامية مستمرة.",
+                    "وضع العوائق أمام التطور التنظيمي.",
+                    "الموافقة المطلقة على أراء الآخرين."
                 ],
                 correctIndex: 1,
-                rationale: "استشعار وجود فجوة بين الواقع والمأمول وتحديدها بشكل دقيق هو نقطة الانطلاق (نصف الحل)."
+                rationale: "ذكر فايز أبو حجر أن القرار هو المفاضلة بين بدائل لإحداث تغييرات جوهرية أو الوصول لنتيجة إيجابية (ص 145)."
             },
             {
-                q: "عند تحديد المشكلة، لماذا يجب التفريق بين 'العَرَض' (Symptom) و'السبب الجذري' (Root Cause)؟",
+                q: "كيف تفيد عملية 'تحليل البدائل والفرضيات' في مهارة اتخاذ القرار وفقاً للكتاب؟",
                 options: [
-                    "لأن علاج العَرَض يحل المشكلة بشكل نهائي ودائم.",
-                    "لأن السبب الجذري يكون دائماً واضحاً ولا يحتاج إلى تحليل.",
-                    "لأن الخلط بينهما يؤدي إلى قرارات كارثية وحلول مؤقتة.",
-                    "لأن الأعراض ليس لها أي علاقة بالمشكلة الأصلية."
+                    "تزيد من تعقيد المشكلة وتأخير الحل.",
+                    "تشبه عملية (التجريب) في العلوم الطبيعية لاختبار صحة الفرضيات وتجنب الخسائر.",
+                    "تعمل على إطالة الوقت المستغرق فقط دون فائدة.",
+                    "تلغي الحاجة لاستشارة الآخرين تماماً."
+                ],
+                correctIndex: 1,
+                rationale: "الكتاب يشبه تحليل البدائل بـ'التجريب' في المختبرات، لأنه يجعلنا نسير في الاتجاه السليم ونتجنب الخسائر (ص 146)."
+            },
+            {
+                q: "وفقاً لفاطمة محمد (1989)، هل تتم عملية اتخاذ القرار بعشوائية؟",
+                options: [
+                    "نعم، هي عملية عشوائية تعتمد على الحظ.",
+                    "لا، بل هي نشاط عقلي معقد تتداخل فيه العوامل المعرفية والأداء الفكري للفرد.",
+                    "نعم، وتعتمد فقط على ردود الفعل السريعة.",
+                    "لا، لأنها تعتمد على الأوامر الصادرة من الغير فقط."
+                ],
+                correctIndex: 1,
+                rationale: "القرار ليس عشوائياً، بل هو إطار مرجعي ونشاط عقلي معقد يعتمد على إعادة التنظيم العقلي للمعلومات (ص 146)."
+            },
+            {
+                q: "متى يصبح الموقف الذي يواجهه الفرد (معقداً) في عملية صنع القرار؟",
+                options: [
+                    "عندما يكون هناك حل واحد معروف ومتاح.",
+                    "عندما يتدخل المدير في اتخاذ القرار.",
+                    "عندما تتعدد بدائل الحل وتتطلب وزن البدائل والمفاضلة بينها.",
+                    "عندما تكون المشكلة تافهة."
                 ],
                 correctIndex: 2,
-                rationale: "إذا بنيت قرارك على معالجة الظاهرة السطحية (العرض)، ستعود المشكلة للظهور مجدداً وبشكل أقوى."
+                rationale: "وجود حل واحد يجعل الأمر بسيطاً، بينما تعدد البدائل يجعل الموقف معقداً ويتطلب صنع قرار دقيق للمفاضلة بينها (ص 146)."
             },
             {
-                q: "في خطوة 'طرح البدائل (توليد الحلول)'، ما هي القاعدة الذهبية التي يجب اتباعها (العصف الذهني)؟",
+                q: "ما هو مصطلح 'صنع القرار' (Decision Making) بناءً على سلوك الفرد المعقد؟",
                 options: [
-                    "نقد ورفض أي فكرة تبدو غريبة فوراً.",
-                    "وضع أكبر عدد ممكن من الحلول بدون نقد أو رفض مبدئي.",
-                    "الاكتفاء ببديلين فقط لتسهيل الاختيار.",
-                    "اختيار الحل الأسهل مباشرة وتجاهل بقية الحلول."
+                    "هو الخطوة الأخيرة للتنفيذ فقط.",
+                    "هو إدراك وتحديد الموقف، وتقييم البدائل والمفاضلة بينها على أساس المنفعة وتقليل الخطر.",
+                    "هو التهرب من المسؤولية.",
+                    "هو استشارة الناس دون الأخذ برأيهم."
                 ],
                 correctIndex: 1,
-                rationale: "الهدف هنا هو 'الكم' لتوليد أكبر قدر من الأفكار، بينما يأتي دور 'الكيف' والنقد لاحقاً في مرحلة التقييم."
+                rationale: "صنع القرار هو العملية الشاملة التي تبدأ بالإدراك وتنتهي بتقييم البدائل لتحديد أحسنها (ص 147)."
             },
             {
-                q: "من ركائز السلوك الفردي أمام الموقف المعقد 'إدراك الموقف'. ماذا نعني بذلك أكاديمياً؟",
+                q: "بينما 'صنع القرار' يمثل العملية الشاملة، ماذا يمثل 'اتخاذ القرار' (Decision Taking)؟",
                 options: [
-                    "الاستشعار بوجود خلل أو موقف يتطلب تدخلاً.",
-                    "التشخيص الدقيق للسبب الجذري للمشكلة.",
-                    "محاكمة الحلول عقلياً لمعرفة تكلفتها.",
-                    "تنفيذ الخطة البديلة فوراً."
+                    "خطوة جمع المعلومات والبيانات.",
+                    "استشارة أهل الحل والعقد.",
+                    "الخطوة الأخيرة المتمثلة في تحديد البديل أو الحل والتنفيذ.",
+                    "توضيح القرار للعاملين."
+                ],
+                correctIndex: 2,
+                rationale: "الكتاب فرق بوضوح: اتخاذ القرار هو الخطوة التنفيذية الأخيرة لتحديد البديل (ص 147)."
+            },
+            {
+                q: "كم عدد خطوات اتخاذ القرار كما حددها الكتاب بدقة؟",
+                options: [
+                    "ثلاث خطوات.",
+                    "خمس خطوات رئيسية.",
+                    "سبع خطوات.",
+                    "ست خطوات."
+                ],
+                correctIndex: 1,
+                rationale: "الكتاب حدد 5 خطوات وهي: (الدراسة، الاستشارة، الإعداد، التوضيح، التقويم)."
+            },
+            {
+                q: "ما هي المراحل الثلاث التي تحتويها الخطوة الأولى (الدراسة) من خطوات اتخاذ القرار؟",
+                options: [
+                    "الإعداد، التوضيح، والتقويم.",
+                    "الشورى، جمع المعلومات، والدفاع عن القرار.",
+                    "تحديد المشكلة، وضع البدائل، والاختيار.",
+                    "طرح المشكلة، الصراخ، والانسحاب."
+                ],
+                correctIndex: 2,
+                rationale: "خطوة 'الدراسة' مكثفة وتشمل بداخلها (أ. تحديد المشكلة، ب. وضع البدائل، ج. الاختيار) (ص 148-149)."
+            },
+            {
+                q: "ما الذي يجب الانتباه إليه أثناء (وضع البدائل) داخل خطوة الدراسة؟",
+                options: [
+                    "إعطاء النفس الوقت المناسب، وعدم الشعور بالهزيمة بسبب كثرة أو قلة البدائل.",
+                    "وضع بديل واحد فقط لتوفير الوقت.",
+                    "تجاهل جميع البدائل المبتكرة والاعتماد على الحلول التقليدية فقط.",
+                    "استعجال الاختيار دون دراسة."
                 ],
                 correctIndex: 0,
-                rationale: "الإدراك هو 'رادار' العقل الذي ينبهك لوجود انحراف عن المسار الطبيعي يستوجب التعامل معه."
+                rationale: "الكتاب ينصح بإعطاء الوقت الكافي، وعدم اليأس من قلة/كثرة البدائل، والابتكار، والدراسة المتأنية (ص 148)."
             },
             {
-                q: "ما هو الخطر الأكبر الذي يواجه متخذ القرار إذا تجاهل خطوة 'جمع المعلومات والبيانات'؟",
+                q: "على أي أسس يتم (الاختيار) وحذف البدائل غير المناسبة؟",
                 options: [
-                    "استهلاك الكثير من الوقت بلا فائدة.",
-                    "توليد عدد كبير جداً من البدائل المزعجة.",
-                    "بناء قرار على معلومات ناقصة أو مضللة.",
-                    "التوصل إلى قرار مثالي وخالٍ من العيوب."
+                    "على أساس الحظ والعشوائية.",
+                    "بناءً على رأي الأصدقاء فقط.",
+                    "إمكانية التطبيق الواقعي، مدى السلبيات والإيجابيات، ومدى التكلفة والتضحية.",
+                    "سرعة الحل فقط دون النظر للتكلفة."
                 ],
                 correctIndex: 2,
-                rationale: "جودة القرار تتناسب طردياً مع جودة وكمية المعلومات الصحيحة التي بني عليها."
+                rationale: "عملية حذف البدائل تخضع لأسس منطقية مثل: التكلفة، التطبيق الواقعي، حجم المستفيدين، والسلبيات (ص 148)."
             },
             {
-                q: "في 'محكمة العقل' (خطوة تقييم البدائل)، ما هي المعايير الأساسية التي نستخدمها لوزن الخيارات؟",
+                q: "الخطوة الثانية في عملية اتخاذ القرار هي (الاستشارة). هل الشورى ملزمة أم موجهة للقائد؟",
                 options: [
-                    "سرعة التنفيذ فقط بغض النظر عن النتائج.",
-                    "مدى قبول الأصدقاء للبديل.",
-                    "اختيار البديل الذي لا يتطلب أي مجهود بدني.",
-                    "وزن الإيجابيات (المنافع) مقابل السلبيات (التكاليف والمخاطر)."
+                    "ملزمة دائماً لجميع القادة في جميع الظروف.",
+                    "غير ملزمة نهائياً لأي قائد.",
+                    "ملزمة للقائد قليل الخبرة، وموجهة/مُعلمة للقائد الخبير الحكيم.",
+                    "الشورى لا تعتبر خطوة من خطوات اتخاذ القرار."
                 ],
-                correctIndex: 3,
-                rationale: "كل خيار يجب أن يوضع في الميزان لتحديد مدى جواهريته وقابليته للتنفيذ مقارنة بمخاطره."
+                correctIndex: 2,
+                rationale: "أوضح الكتاب أن الرأي الناتج عن الشورى ملزم لحديث القيادة، وموجه للخبير إلا إن اتضح له جلياً خطأ رأي المستشارين (ص 149)."
             },
             {
-                q: "هل يوجد في الواقع الإداري والشخصي قرار 'مثالي' بنسبة 100% وخالٍ تماماً من أي سلبيات؟",
+                q: "من السلبيات التي يجب تجنبها في خطوة 'الاستشارة':",
                 options: [
-                    "نعم، إذا اتبعنا خطوات اتخاذ القرار بدقة متناهية.",
-                    "لا، القرار الناجح هو 'القرار المُرضي والأنسب' للظروف الحالية.",
-                    "نعم، ولكن فقط للمدراء وأصحاب الخبرات الطويلة.",
-                    "لا، جميع القرارات خاطئة ويجب الاعتماد على الحظ."
+                    "أن تكون الاستشارة عميقة ومفصلة.",
+                    "أن تكون الاستشارة لمجرد (المظهر) ومحاولة إمرار قرار تم اتخاذه مسبقاً.",
+                    "اختيار مستشارين ذوي خبرة.",
+                    "الاستماع لآراء متعددة ومتعارضة."
                 ],
                 correctIndex: 1,
-                rationale: "نحن نبحث عن الحل الذي يحقق أكبر قدر من المنافع ونرضى به ونتقبل بعض السلبيات البسيطة المحسوبة."
+                rationale: "من الأخطاء الكبيرة جعل الشورى شكلية فقط لتمرير قرار معد سلفاً، وهذا يفرغها من محتواها (ص 149)."
             },
             {
-                q: "لماذا تعتبر خطوة المتابعة والتقييم (Feedback Loop) حتمية بعد تنفيذ القرار؟",
+                q: "من هو المستشار المثالي الذي ينبغي اختياره في خطوة الاستشارة؟ من يتصف بـ:",
                 options: [
-                    "لتأخير إعلان النتائج النهائية للمشروع.",
-                    "للبحث عن أخطاء الآخرين وإلقاء اللوم عليهم.",
-                    "لأن البيئة تتغير وقد نحتاج لتصحيح المسار والتعلم للمستقبل.",
-                    "لإقناع الآخرين بأن قرارنا كان مثالياً."
-                ],
-                correctIndex: 2,
-                rationale: "التقييم المستمر يغذي خبراتك ويسمح لك باكتشاف الانحرافات مبكراً وتعديل الخطة قبل تفاقم الخسائر."
-            },
-            {
-                q: "'المشكلة' في سياق اتخاذ القرار تُعرّف بشكل علمي بأنها:",
-                options: [
-                    "صعوبة مستحيلة الحل تواجه الفرد في حياته.",
-                    "فجوة بين ما هو كائن فعلاً وما يجب أن يكون.",
-                    "موقف يتطلب الاستعانة بمدير أو مستشار لحله.",
-                    "أي حدث يسبب إزعاجاً عاطفياً مؤقتاً."
+                    "القرابة العائلية فقط.",
+                    "العلم، والخبرة في حل المشكلات المماثلة، والسلطة لتدعيم القرار.",
+                    "الصوت العالي والقدرة على الجدال.",
+                    "عدم وجود أي خبرة سابقة لضمان التفكير المحايد."
                 ],
                 correctIndex: 1,
-                rationale: "المشكلة هي ببساطة الانحراف عن المسار المخطط له، أو الفجوة بين الواقع والمأمول."
+                rationale: "نص الكتاب على ثلاث صفات للمستشار: العلم، الخبرة، والسلطة التي تساعد في التطبيق (ص 150)."
             },
             {
-                q: "لماذا يُطلق على اتخاذ القرار مصطلح 'عملية' (Process) وليس 'حدثاً' (Event)؟",
+                q: "الخطوة الثالثة من خطوات القرار هي (الإعداد). ماذا يُقصد بها؟",
                 options: [
-                    "لأنه يتكون من سلسلة خطوات متتابعة ومستمرة.",
-                    "لأنه يحدث مرة واحدة فقط في العمر.",
-                    "لأنه يتم بشكل عشوائي دون تفكير مسبق.",
-                    "لأنه يعتمد حصراً على العواطف والانفعالات."
+                    "جمع المعلومات لأول مرة.",
+                    "البحث عن مشكلة جديدة.",
+                    "إدخال القرار حيز التنفيذ بعد الدراسة والاستشارة.",
+                    "إلغاء القرار والعودة لنقطة الصفر."
                 ],
-                correctIndex: 0,
-                rationale: "العملية (Process) تعني وجود خطوات منطقية متسلسلة تعتمد كل خطوة فيها على سابقتها، ولا تنتهي باختيار بديل."
+                correctIndex: 2,
+                rationale: "الإعداد يعني تهيئة المسرح لتنفيذ ما تم دراسته واستشارته واعتماده."
             },
             {
-                q: "إذا تمت صياغة وتحديد المشكلة (الخطوة 1) بشكل خاطئ، فما هي النتيجة الحتمية؟",
+                q: "من محددات خطوة (الإعداد) التي نص عليها الكتاب لضمان النجاح:",
                 options: [
-                    "يمكن تصحيحها بسهولة في خطوة تقييم البدائل.",
-                    "فشل جميع الخطوات اللاحقة مهما كانت دقيقة.",
-                    "سيكون القرار مثالياً لأن الخطوات الأخرى ستعوض الخطأ.",
-                    "لن يؤثر ذلك على جودة القرار النهائي إطلاقاً."
+                    "التردد المستمر حتى اللحظة الأخيرة.",
+                    "الاحتفاظ ببدائل أخرى في حالة الفشل.",
+                    "ترك التردد تماماً، والدفاع عن القرار، ووضع خطة للإنجاز بمواعيد محددة.",
+                    "إلقاء اللوم على المستشارين."
+                ],
+                correctIndex: 2,
+                rationale: "في الإعداد، يجب ترك التردد (لأنه قرين الفشل)، والدفاع عن القرار كما تدافع عن ولدك، والتخطيط الواضح (ص 150)."
+            },
+            {
+                q: "لماذا تُعتبر الخطوة الرابعة (التوضيح) حاسمة جداً ولا غنى عنها؟",
+                options: [
+                    "لأنها تضيع الوقت.",
+                    "لأن كثيراً من القرارات تفشل بسبب عدم تفهيم مرادها لمن سيقع عليهم القرار، مما يسبب التذمر.",
+                    "لأنها مخصصة للصحافة والإعلام فقط.",
+                    "لأنها تلغي دور القائد."
                 ],
                 correctIndex: 1,
-                rationale: "التحديد الخاطئ للمشكلة يعني أنك تجمع معلومات وتبحث عن حلول لمشكلة غير موجودة أساساً."
+                rationale: "الناس قد ترفض القرار لأنها ببساطة لم تفهمه أو لم تُدرك الفائدة منه، لذا التوضيح يمنع التذمر والفشل (ص 151)."
             },
             {
-                q: "عند 'جمع المعلومات والبيانات' (الخطوة 2)، أي نوع من المعلومات يجب التركيز عليه؟",
+                q: "في خطوة 'التوضيح'، من هو أفضل شخص لشرح القرار؟",
                 options: [
-                    "البيانات الكمية (الأرقام) فقط لأنها الأدق.",
-                    "البيانات النوعية (الآراء والخبرات) فقط.",
-                    "البيانات الكمية والنوعية معاً للحصول على صورة شاملة.",
-                    "تجنب جمع البيانات لتوفير الوقت لاتخاذ القرار."
+                    "أي موظف في المؤسسة.",
+                    "المستشار الخارجي فقط.",
+                    "القائد بنفسه لأنه أول المسؤولين عنه، مع الاستعانة بمساعدين.",
+                    "لا حاجة لشرح القرار أبداً."
                 ],
                 correctIndex: 2,
-                rationale: "القرار السليم يعتمد على توازن بين الحقائق الرقمية (الكمية) والخبرات والآراء (النوعية)."
+                rationale: "نص الكتاب صراحة: 'لا يستطيع شرح قرارك مثلك فأنت أول المسئولين عنه' (ص 151)."
             },
             {
-                q: "في خطوة 'تقييم البدائل'، ما هو المعيار الذي يحدد ما إذا كان البديل قابلاً للتطبيق العملي أم لا؟",
+                q: "الخطوة الخامسة والأخيرة هي (التقويم). ما الغرض الأساسي منها؟",
                 options: [
-                    "معيار القابلية للتنفيذ (Feasibility).",
-                    "معيار الإبداع (Creativity).",
-                    "معيار السرعة المطلقة.",
-                    "معيار رضا الجميع."
-                ],
-                correctIndex: 0,
-                rationale: "الجدوى والقابلية للتنفيذ (Feasibility) تقيس مدى توافق البديل مع الموارد والوقت والقدرات المتاحة فعلياً."
-            },
-            {
-                q: "ماذا يُطلق على القرار الذي يحقق أكبر قدر من المنافع ضمن الموارد المتاحة رغم وجود بعض السلبيات؟",
-                options: [
-                    "القرار المثالي 100%.",
-                    "القرار العشوائي.",
-                    "القرار المُرضي والأنسب (Satisficing Decision).",
-                    "القرار العاطفي."
-                ],
-                correctIndex: 2,
-                rationale: "في الواقع العملي، لا يوجد كمال. نحن نختار الأنسب لظروفنا الحالية والذي يحل المشكلة بأقل الأضرار."
-            },
-            {
-                q: "لتنفيذ القرار بنجاح (الخطوة 6)، ما هو العنصر الأهم المطلوب إعداده؟",
-                options: [
+                    "مراقبة الأداء ومتابعته والوقوف على السلبيات لعلاجها.",
+                    "معاقبة الموظفين المخطئين فقط.",
                     "توليد بدائل جديدة.",
-                    "وضع خطة عمل (Action Plan) وتخصيص الموارد.",
-                    "تجاهل السلبيات المحتملة للقرار.",
-                    "البحث عن مشكلة أخرى لحلها."
-                ],
-                correctIndex: 1,
-                rationale: "التنفيذ ليس مجرد نية، بل يتطلب خطوات عملية واضحة (خطة)، وجدولاً زمنياً، وموارد للعمل."
-            },
-            {
-                q: "أي من الفوائد التالية تعكس أهمية مهارة اتخاذ القرار في 'توفير الوقت والجهد'؟",
-                options: [
-                    "خلق مشكلات جديدة لحلها باستمرار.",
-                    "تأجيل المهام الصعبة لتجنب الإرهاق.",
-                    "القضاء على التردد ودوامة التفكير المفرط (Overthinking).",
-                    "الاعتماد على الآخرين في إنجاز أعمالك."
-                ],
-                correctIndex: 2,
-                rationale: "الشخص القادر على الحسم يتجنب إهدار طاقته ووقته في الحيرة المستمرة، مما يرفع كفاءته وإنتاجيته."
-            },
-            {
-                q: "إذا كان لديك مسار واحد فقط إجباري ولا تملك أي خيارات أخرى، هل تعتبر في حالة اتخاذ قرار؟",
-                options: [
-                    "نعم، هذا يعتبر أسهل أنواع القرارات.",
-                    "نعم، لأنك مجبر على التنفيذ.",
-                    "لا، لأن اتخاذ القرار يشترط حتمياً وجود بديلين (خيارات) على الأقل.",
-                    "لا، لأن اتخاذ القرار يتطلب دائماً 10 بدائل فأكثر."
-                ],
-                correctIndex: 2,
-                rationale: "غياب البدائل يعني غياب عملية الاختيار، وبالتالي أنت في حالة 'تنفيذ مسار حتمي' أو 'إجبار' وليس اتخاذ قرار."
-            },
-            {
-                q: "طالب يعاني من تدني علاماته بسبب ضعف تأسيسه القديم في المادة. 'تدني العلامات' في هذه الحالة يمثل:",
-                options: [
-                    "السبب الجذري للمشكلة.",
-                    "العَرَض السطحي (Symptom).",
-                    "البديل الأنسب.",
-                    "خطة العمل."
-                ],
-                correctIndex: 1,
-                rationale: "تدني العلامة هو مجرد مؤشر (عَرَض) ظهر على السطح نتيجة للمشكلة الحقيقية وهي (ضعف التأسيس)."
-            },
-            {
-                q: "ما هو الدور الذي تلعبه القيم والمبادئ الشخصية في عملية اتخاذ القرار؟",
-                options: [
-                    "تتدخل بشكل رئيسي عند 'تقييم البدائل' لاستبعاد ما يخالف الأخلاق.",
-                    "ليس لها أي دور ويجب تجاهلها تماماً.",
-                    "تُستخدم فقط في إدراك الموقف.",
-                    "هي التي تحدد كمية البيانات المجمعة."
+                    "كتابة تقرير وإغلاق الملف للأبد."
                 ],
                 correctIndex: 0,
-                rationale: "القيم الشخصية والأخلاق تعمل كمصفاة (فلتر) أثناء محاكمة البدائل، فنستبعد البدائل غير الأخلاقية حتى لو كانت سهلة."
+                rationale: "التقويم يهدف للمتابعة المستمرة واكتشاف الأخطاء وعلاجها لضمان إنجاح القرار (ص 151)."
             },
             {
-                q: "لماذا يختلف 'إدراك الموقف' (استشعار المشكلة) من شخص لآخر رغم أنهم يواجهون نفس الظروف؟",
+                q: "في عملية (التقويم)، ماذا يُطلب من القائد لضمان التطبيق الناجح؟",
                 options: [
-                    "بسبب اختلاف الطقس والمناخ.",
-                    "بسبب اختلاف الخبرات السابقة والبيئة والتنشئة.",
-                    "لأن البعض لا يملك عاطفة.",
-                    "لأن إدراك الموقف خطوة اختيارية غير مهمة."
-                ],
-                correctIndex: 1,
-                rationale: "الخلفية الثقافية، التربية، والتجارب السابقة تجعلنا نرى الأمور ونقيّم خطورتها بعدسات مختلفة."
-            },
-            {
-                q: "من الأخطاء الشائعة والقاتلة في مرحلة 'طرح البدائل':",
-                options: [
-                    "طرح أفكار إبداعية خارج الصندوق.",
-                    "عدم انتقاد الأفكار أثناء العصف الذهني.",
-                    "الاكتفاء ببديلين متناقضين فقط (أبيض أو أسود) وإهمال الحلول الوسطية.",
-                    "البحث عن حلول بناءً على معلومات دقيقة."
+                    "التفتيش على الأفراد عن بُعد فقط.",
+                    "السفر وترك الإدارة للآخرين.",
+                    "ليس التفتيش فقط، بل المعايشة والانصهار مع المجموع في تطبيق القرار.",
+                    "الجلوس في مكتبه بانتظار التقارير."
                 ],
                 correctIndex: 2,
-                rationale: "حصر التفكير في التناقضات (إما نجاح باهر أو انسحاب كلي) يمنعك من رؤية حلول وسطية واقعية وفعالة."
+                rationale: "نجاح القرار يتطلب نزول القائد للميدان، والمعايشة مع فريقه لحل المشكلات لحظة وقوعها (ص 151)."
             },
             {
-                q: "ماذا يجب أن تفعل إذا اكتشفت خلال 'المتابعة والتقييم' أن القرار الذي تم تنفيذه لم يحل المشكلة؟",
+                q: "مقولة: 'إذا لم تكن تعرف إلى أين تسير، فإنك ربما تنتهي إلى مكان آخر' وردت في أي خطوة من خطوات اتخاذ القرار؟",
                 options: [
-                    "الاستمرار في التنفيذ بعناد حتى ينجح.",
-                    "إلقاء اللوم على البيئة المحيطة والانسحاب.",
-                    "تصحيح المسار فوراً أو العودة لاختيار بديل آخر بناءً على التغذية الراجعة.",
-                    "إخفاء الفشل والمضي قدماً وكأن شيئاً لم يحدث."
-                ],
-                correctIndex: 2,
-                rationale: "الميزة الحقيقية للمتابعة هي المرونة. الاعتراف بالخطأ وتصحيحه بناءً على المعطيات الجديدة هو جوهر الإدارة الناجحة."
-            },
-            {
-                q: "'القرار على الورق لا قيمة له بل يبقى مجرد أمنية'. هذه العبارة تؤكد على أهمية ومحورية أي خطوة؟",
-                options: [
-                    "الخطوة الأولى: تحديد المشكلة.",
-                    "الخطوة الثالثة: طرح البدائل.",
-                    "الخطوة الخامسة: اختيار أفضل بديل.",
-                    "الخطوة السادسة: التنفيذ والمتابعة."
+                    "الدراسة.",
+                    "الاستشارة.",
+                    "الإعداد.",
+                    "التقويم."
                 ],
                 correctIndex: 3,
-                rationale: "مهما كانت جودة التخطيط والاختيار رائعة، بدون تنفيذ فعلي ومتابعة على أرض الواقع، لن يتحقق أي شيء."
+                rationale: "وردت هذه المقولة في خطوة 'التقويم' للتأكيد على أهمية معرفة الهدف وتحديد مؤشرات واضحة لقياسه (ص 151)."
+            },
+            {
+                q: "فحص (البروتوكولات اللفظية) الذي تحدث عنه محمد حسانين (2007) يُستخدم للكشف عن ماذا؟",
+                options: [
+                    "مستوى ذكاء الفرد فقط.",
+                    "التسلسل الفكري الذي يتبناه الفرد في اتخاذه للقرار (نموذج تعقب التجهيز).",
+                    "قدرة الفرد على الحفظ والتلقين.",
+                    "لا علاقة له باتخاذ القرار."
+                ],
+                correctIndex: 1,
+                rationale: "البروتوكولات اللفظية تكشف كيف يتسلسل الفكر عند الإنسان ليصل لقراره بناءً على معطيات المهمة (ص 145)."
+            },
+            {
+                q: "حسب ما ورد في المقرر، أي من الآتي يُعد من محددات خطوة (التقويم) الناجحة؟",
+                options: [
+                    "وضع مجموعة مؤشرات أساسية وواضحة لتحقيق الهدف وتحديد مدى الأخطاء المقبولة.",
+                    "الاستعجال في طرح البدائل.",
+                    "تحديد المشكلة بدقة.",
+                    "استشارة أهل الحل والعقد."
+                ],
+                correctIndex: 0,
+                rationale: "في التقويم يجب أن تسأل نفسك: 'ماذا أحاول أن أحقق؟' ثم تضع مؤشرات لقياس ذلك وتحدد الأخطاء المقبولة (ص 151-152)."
+            },
+            {
+                q: "بشكل عام، كيف يُصور الكتاب علاقة اتخاذ القرار بالتفكير في النظام التعليمي؟",
+                options: [
+                    "يرى أن النظام التعليمي التقليدي يدعم بقوة مهارة اتخاذ القرار.",
+                    "ينتقد نظام التلقين والحفظ لأنه يغفل تنمية مهارات التفكير والابتكار وصناعة القرار.",
+                    "يعتبر أن اتخاذ القرار لا يحتاج إلى تفكير بل إلى حظ.",
+                    "يرى أن الطلاب يولدون وهم يمتلكون مهارة القرار كاملة."
+                ],
+                correctIndex: 1,
+                rationale: "في المقدمة (ص 145)، انتقد المؤلف التركيز على الحفظ من أجل الامتحان وإهمال المهارات الحياتية كصناعة القرار."
             }
         ];
 
@@ -922,9 +852,9 @@
                 // Show final result message based on score
                 const percentage = (score / quizData.length) * 100;
                 let finalMessage = "";
-                if (percentage >= 90) finalMessage = "ممتاز جداً! أنت تتقن مهارة اتخاذ القرار بامتياز.";
-                else if (percentage >= 70) finalMessage = "جيد جداً! لديك فهم عميق للمادة.";
-                else if (percentage >= 50) finalMessage = "مقبول، ولكن ننصحك بمراجعة الشرح الأكاديمي مرة أخرى.";
+                if (percentage >= 90) finalMessage = "ممتاز جداً! أنت تتقن مهارة اتخاذ القرار أكاديمياً بامتياز.";
+                else if (percentage >= 70) finalMessage = "جيد جداً! لديك فهم عميق للمادة المقررة.";
+                else if (percentage >= 50) finalMessage = "مقبول، ولكن ننصحك بمراجعة الشرح الأكاديمي مرة أخرى للتركيز على التفاصيل.";
                 else finalMessage = "لا بأس، المحاولة القادمة ستكون أفضل. يرجى قراءة الفصل بتمعن أكثر.";
 
                 qFeedback.innerHTML = `<strong>النتيجة النهائية: ${percentage}%</strong><br><span class="mt-2 block">${finalMessage}</span>`;
